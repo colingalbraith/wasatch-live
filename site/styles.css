@@ -332,6 +332,24 @@ button.cam:hover .play { background: rgba(95,125,255,.6); }
 .cam.yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 2; background: transparent; }
 .cam.yt.playing .play, .cam.yt.playing .live { display: none; }
 
+/* ranked list: highlight the resorts in scope */
+.rank li.lo { opacity: .38; }
+.rank li.hi .nm { color: var(--ink); }
+
+/* ---------- Scope bar: one resort / one canyon / all ---------- */
+.scope-bar { position: sticky; top: 0; z-index: 20; margin: -24px -28px 28px; padding: 10px 28px; background: rgba(7,7,12,.82); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); border-bottom: 1px solid var(--line); }
+.sb-row { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; font-size: 13.5px; color: var(--muted); }
+.sb-row b { color: var(--ink); font-weight: 400; }
+.sb-all { all: unset; cursor: pointer; font-size: 12.5px; color: #a9b8ff; text-decoration: underline; text-underline-offset: 2px; }
+.sb-chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.sb-chips::-webkit-scrollbar { display: none; }
+.sb-chip { all: unset; cursor: pointer; flex: none; display: inline-flex; align-items: center; gap: 7px; padding: 4px 12px 3px 4px; border-radius: 999px; border: 1px solid var(--line); font-size: 13px; color: var(--muted); background: rgba(18,18,30,.5); }
+.sb-chip .logo-chip { width: 22px; height: 22px; border-radius: 50%; }
+.sb-chip .logo-chip img { padding: 2px; }
+.sb-chip:hover { color: var(--ink); border-color: var(--axis); }
+.sb-chip[aria-pressed="true"] { color: var(--ink); border-color: rgba(143,164,255,.7); background: rgba(143,164,255,.16); }
+.sb-chip:focus-visible, .sb-all:focus-visible { outline: 2px solid #a9b8ff; outline-offset: 2px; }
+
 /* ---------- Canyon drives ---------- */
 .drives-wrap { margin-bottom: 56px; padding-top: 18px; border-top: 1px solid var(--line); }
 .drive-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px 36px; margin-top: 14px; }
@@ -471,6 +489,7 @@ button.cam:hover .play { background: rgba(95,125,255,.6); }
   .dock .forecast { display: block; }
   .lots { position: static; margin: 20px 16px 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
   .below { padding: 48px 16px 0; }
+  .scope-bar { margin: -20px -16px 24px; padding: 10px 16px; }
   .grid2 { grid-template-columns: 1fr; }
   .panel { padding: 16px 0 8px; }
   .cols { display: none; }

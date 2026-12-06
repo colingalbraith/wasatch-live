@@ -14,7 +14,7 @@ const OFFSET = { alta: [34, 34], snowbird: [-190, 26], brighton: [36, -64], soli
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const narrow = () => innerWidth <= 820;
 
-let data = null, area = "All", picked = null, terrain = null;
+let data = null, area = "All", picked = null, terrain = null, focusId = null;
 
 /* ---------- data helpers ---------- */
 async function load() {
@@ -49,6 +49,10 @@ const isFull = (r) => { const f = r.facts || {}; return f.parking_full || f.park
 const isSold = (r) => { const f = r.facts || {}; return f.parking_sold_out || f.parking_status === "sold_out"; };
 const areas = () => [...new Set(data.resorts.map((r) => r.area))];
 const inArea = () => data.resorts.filter((r) => area === "All" || r.area === area);
+/* scope for everything below the map: one resort (focus), one canyon (area), or all */
+const inScope = (r) => (focusId ? r.id === focusId : area === "All" || r.area === area);
+const scoped = () => data.resorts.filter(inScope);
+const scopedAreas = () => areas().filter((a) => scoped().some((r) => r.area === a));
 const urgency = (r) => ({ bad: 3, warn: 2, good: 1, ok: 0 }[(r.verdict || {}).tone] ?? 0);
 const shortTag = (r) => {
   const v = r.verdict || {}; const l = (v.label || "").toLowerCase();
@@ -65,6 +69,7 @@ function nav() {
 }
 $("areas").addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
+  focusId = null;
   setArea(b.dataset.a);
 });
 function setArea(a, resortId) {
@@ -76,7 +81,44 @@ function setArea(a, resortId) {
   const off = terrain && area !== "All" && rs.every((r) => !terrain.onMap(r.id));
   $("offmap").hidden = !off;
   if (off) $("offmap").textContent = `${area} is outside the 3D map for now. Its numbers are below.`;
+  if (data && belowReady) renderBelow();
 }
+let belowReady = false;
+function focusResort(id) {
+  const r = data.resorts.find((x) => x.id === id);
+  if (!r) { focusId = null; return setArea("All"); }
+  focusId = id;
+  setArea(r.area, id);
+}
+/* everything under the map follows the scope; the URL hash makes it shareable (#brighton, #big-cottonwood) */
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+function renderBelow() {
+  scopeBar(); drives(); lotCams(); belowCharts(); webcams(); board(); alertTopics();
+  const h = focusId || (area !== "All" ? slug(area) : "");
+  if (location.hash.slice(1) !== h) history.replaceState(null, "", h ? `#${h}` : location.pathname + location.search);
+}
+function fromHash() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (!h || !data) return false;
+  if (data.resorts.some((r) => r.id === h)) { focusResort(h); return true; }
+  const a = areas().find((x) => slug(x) === h);
+  if (a) { focusId = null; setArea(a); return true; }
+  return false;
+}
+addEventListener("hashchange", () => { if (!fromHash() && data) { focusId = null; setArea("All"); } });
+function scopeBar() {
+  const all = !focusId && area === "All", r = focusId && data.resorts.find((x) => x.id === focusId);
+  const chip = (x) => `<button class="sb-chip" data-focus="${esc(x.id)}" aria-pressed="${x.id === focusId}">${logoChip(x)}<span>${esc(x.name)}</span></button>`;
+  const what = r ? `Showing <b>${esc(r.name)}</b> only` : all ? "Showing <b>every resort</b>" : `Showing <b>${esc(area)}</b>: ${esc(scoped().map((x) => x.name).join(", "))}`;
+  $("scope-bar").innerHTML = `<div class="sb-row"><span class="sb-what">${what}</span>${all ? "" : `<button class="sb-all" data-focus="">Show all resorts</button>`}</div>
+    <div class="sb-chips" role="group" aria-label="Show one resort">${data.resorts.map(chip).join("")}</div>`;
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-focus]"); if (!b) return;
+  e.preventDefault();
+  const id = b.dataset.focus;
+  if (!id || id === focusId) { focusId = null; setArea("All"); } else focusResort(id);
+});
 
 /* ---------- stage panels ---------- */
 function rail() {
@@ -143,6 +185,7 @@ function detail() {
     <div class="actions">
       ${book ? `<a class="btn" href="${esc(book)}" target="_blank" rel="noopener">Book parking</a>` : ""}
       ${site ? `<a class="btn ${book ? "ghost" : ""}" href="${esc(site)}" target="_blank" rel="noopener">Resort report</a>` : ""}
+      ${focusId === r.id ? `<button class="btn ghost" data-focus="">Show all resorts</button>` : ""}
     </div>`;
 }
 
@@ -169,8 +212,7 @@ function chips() {
 }
 $("chips").addEventListener("click", (e) => {
   const b = e.target.closest(".chip"); if (!b) return;
-  const r = data.resorts.find((x) => x.id === b.dataset.id);
-  if (narrow() || area !== "All") setArea(r.area, r.id); else { picked = r.id; renderStage(); }
+  focusResort(b.dataset.id);
 });
 
 function placeChips(proj) {
@@ -217,7 +259,8 @@ function placeChips(proj) {
 /* ---------- canyon drives: time to the top, road temp along the way ---------- */
 const DRIVE_COLORS = ["#8fa4ff", "#ff6b9a", "#ffb36b"];
 function drives() {
-  const ds = data.drives || [];
+  const names = new Set(scoped().map((r) => r.name));
+  const ds = (data.drives || []).map((d, i) => ({ ...d, ci: i })).filter((d) => d.resorts.some((n) => names.has(n)));
   $("drives-wrap").hidden = !ds.length;
   if (!ds.length) return;
   const deg = (v) => (v == null ? "–" : `${Math.round(v)}°F`);
@@ -240,7 +283,7 @@ function drives() {
       return `<li class="${tone}" data-tip="${esc(tipTxt)}"><i></i><span>${deg(s.surface_f)}</span></li>`;
     }).join("");
     return `<article class="drive">
-      <header><i style="background:${DRIVE_COLORS[i % 3]}"></i><h3>${esc(d.name)}</h3><small>${esc(d.resorts.join(" · "))}</small></header>
+      <header><i style="background:${DRIVE_COLORS[d.ci % 3]}"></i><h3>${esc(d.name)}</h3><small>${esc(d.resorts.join(" · "))}</small></header>
       <div class="dr-time">${t ? `${t.minutes}<small>min</small>` : `–<small>no sign reading</small>`}</div>
       <p class="dr-from">${t ? `to ${esc(d.to || "the top")}, from ${esc(t.from)}` : "UDOT sign not showing a time right now"}</p>
       <div class="dr-badges">${delta}<span class="road-st ${rtone}">${esc(restr || "No restrictions")}</span></div>
@@ -249,7 +292,7 @@ function drives() {
     </article>`;
   }).join("");
   Charts.bindTips($("drives"));
-  const series = ds.map((d, i) => ({ name: d.name, short: d.name.replace("Parleys to ", ""), color: DRIVE_COLORS[i % 3],
+  const series = ds.map((d) => ({ name: d.name, short: d.name.replace("Parleys to ", ""), color: DRIVE_COLORS[d.ci % 3],
     points: (d.history || []).map((p) => ({ t: Date.parse(p.t), v: p.min })) })).filter((s) => s.points.length);
   const top = Math.max(30, ...series.flatMap((s) => s.points.map((p) => p.v)));
   const stepM = top > 60 ? 20 : 10, max = Math.ceil((top * 1.1) / stepM) * stepM;
@@ -264,15 +307,16 @@ const stationName = (n) => String(n || "").split(" @ ").pop().replace(/^MP [\d.]
 
 /* ---------- below the fold ---------- */
 function belowCharts() {
-  const g = areas().map((a) => {
-    const tls = data.resorts.filter((r) => r.area === a).map((r) => (r.weather || {}).snow_timeline || []).filter((t) => t.length);
+  const g = scopedAreas().map((a) => {
+    const tls = scoped().filter((r) => r.area === a).map((r) => (r.weather || {}).snow_timeline || []).filter((t) => t.length);
     if (!tls.length) return null;
     return { name: a, color: AREA_DOTS[areas().indexOf(a) % 5], blocks: tls[0].map((b, i) => ({ start: b.start, in: Math.max(...tls.map((t) => (t[i] || {}).in || 0)) })) };
   }).filter(Boolean);
   if (g.length) Charts.storm($("storm-chart"), g);
-  Charts.bars($("newsnow-chart"), data.resorts.map((r) => { const s = newSnow(r); return { label: r.name, value: s.v, note: s.src }; })
+  const scopedAll = !focusId && area === "All";
+  Charts.bars($("newsnow-chart"), data.resorts.map((r) => { const s = newSnow(r); return { label: r.name, value: s.v, note: s.src, hi: !scopedAll && inScope(r) }; })
     .sort((a, b) => (b.value ?? -1) - (a.value ?? -1)));
-  const series = data.resorts.filter((r) => (lotsOf(r)[0]?.history || []).length > 1).slice(0, 4).map((r, i) => {
+  const series = scoped().filter((r) => (lotsOf(r)[0]?.history || []).length > 1).slice(0, 4).map((r, i) => {
     const l = lotsOf(r)[0];
     return { name: `${r.name}, ${l.lot}`, short: r.name, color: SERIES[i], points: l.history.map((p) => ({ t: Date.parse(p.t), v: p.pct })) };
   });
@@ -301,8 +345,8 @@ function board() {
       <div class="depth">${Charts.spark(sp.depth_30d, r.name)}<b>${has(depthNow) ? `${fmt(depthNow)} in` : ""}</b></div>
       <div class="parking">${park}</div></article>`;
   };
-  $("board").innerHTML = areas().map((a) => {
-    const rs = data.resorts.filter((r) => r.area === a), d = rs[0].road_status || {}, restr = restriction(rs[0]);
+  $("board").innerHTML = scopedAreas().map((a) => {
+    const rs = scoped().filter((r) => r.area === a), d = rs[0].road_status || {}, restr = restriction(rs[0]);
     const cond = [d.road, d.weather].filter(Boolean).join(", ").toLowerCase();
     const road = restr ? `<strong>${esc(restr)}</strong>${cond ? `, ${esc(cond)}` : ""}` : esc(cond ? cond[0].toUpperCase() + cond.slice(1) : "No road report yet");
     return `<section class="canyon"><div class="canyon-head"><h3>${esc(a)}</h3><span class="plate">${esc(rs[0].road)}</span><span class="road">${road}</span></div>
@@ -323,7 +367,7 @@ const logoChip = (r) => r.logo ? `<span class="logo-chip"><img src="${esc(r.logo
 /* ---------- parking-lot livestreams + the frame our detector counted ---------- */
 const lotView = {};  // remembers each lot's chosen tab across refreshes
 function lotCams() {
-  const items = data.resorts.flatMap((r) => (r.youtube || []).filter((v) => v.lot).map((v) => ({ r, v })));
+  const items = scoped().flatMap((r) => (r.youtube || []).filter((v) => v.lot).map((v) => ({ r, v })));
   $("lotcams-wrap").hidden = !items.length;
   setOnce("lotcams", items.map(({ r, v }) => {
     const lots = lotsOf(r), lot = lots.find((l) => l.youtube === v.id) || lots[0], p = r.parking || {};
@@ -375,8 +419,8 @@ function webcams() {
   const yt = (r, v) => ytTile(r, v);
   const camsPage = (r) => (r.pages || {}).webcams || (r.pages || {}).status || "#";
 
-  const streamers = data.resorts.filter((r) => (r.youtube || []).length).map((r) => ({ ...r, youtube: r.youtube.filter((v) => !v.lot) }));
-  const others = data.resorts.filter((r) => !(r.youtube || []).length);
+  const streamers = scoped().filter((r) => (r.youtube || []).length).map((r) => ({ ...r, youtube: r.youtube.filter((v) => !v.lot) }));
+  const others = scoped().filter((r) => !(r.youtube || []).length);
   const groups = streamers.map((r) => `<section class="stream-group">
       <div class="sg-head">${logo(r)}<h3>${esc(r.name)}</h3><span class="sg-meta">${dot(r)}${esc(r.area)}</span>
         <span class="sg-live">${r.youtube.length} live</span>
@@ -387,7 +431,7 @@ function webcams() {
       `<a class="cam-logo" href="${esc(camsPage(r))}" target="_blank" rel="noopener" title="${esc(r.name)} webcams">${logo(r)}<span><b>${esc(r.name)}</b><small>${dot(r)}${esc(r.area)}</small></span></a>`).join("")}</div></div>` : "";
   // UDOT road cams, one row per drive (Alta + Snowbird share SR-210, etc.), with that road's status
   const drives = {}, bust = Math.floor(Date.now() / 300000);
-  data.resorts.forEach((r) => {
+  scoped().forEach((r) => {
     const d = (drives[r.road] ||= { names: [], status: r.road_status, cams: [], seen: new Set() });
     d.names.push(r.name);
     (r.road_cams || []).forEach((c) => { if (c.image && !d.seen.has(c.image)) { d.seen.add(c.image); d.cams.push(c); } });
@@ -447,8 +491,11 @@ function render() {
   if (!data) { $("headline").innerHTML = `<p class="sub">Conditions didn't load. The page will try again in a few minutes.</p>`; return; }
   $("sample-banner").hidden = !data.is_sample;
   $("updated").textContent = data.updated_at ? ago(data.updated_at) : "";
-  if (!picked) setArea(narrow() ? ([...data.resorts].sort((a, b) => urgency(b) - urgency(a))[0].area) : "All"); else renderStage();
-  rail(); lotsStrip(); drives(); lotCams(); belowCharts(); webcams(); board(); alertTopics();
+  if (!belowReady && fromHash()) { /* opened from a shared #resort link */ }
+  else if (!picked) setArea(narrow() ? ([...data.resorts].sort((a, b) => urgency(b) - urgency(a))[0].area) : "All"); else renderStage();
+  rail(); lotsStrip();
+  belowReady = true;
+  renderBelow();
 }
 
 function setupSupport() {
@@ -468,8 +515,9 @@ const ALERT_TYPES = [
   { id: "powder", name: "Powder mornings", desc: '6"+ new snow, around 5am' },
   { id: "storm", name: "Big storms", desc: '12"+ forecast in the next 3 days' },
 ];
-const abPick = { resorts: new Set(["all"]), types: new Set(ALERT_TYPES.map((t) => t.id)) };
+const abPick = { resorts: new Set(["all"]), types: new Set(ALERT_TYPES.map((t) => t.id)), touched: false };
 function alertTopics() {
+  if (!abPick.touched) abPick.resorts = new Set(!focusId && area === "All" ? ["all"] : scoped().map((r) => r.id));
   const server = (C.ntfyServer || "https://ntfy.sh").replace(/\/$/, ""), pre = C.ntfyPrefix || "wasatch-live";
   const ids = data.resorts.map((r) => r.id), byId = Object.fromEntries(data.resorts.map((r) => [r.id, r]));
   const allR = abPick.resorts.has("all") || ids.every((i) => abPick.resorts.has(i));
@@ -494,6 +542,7 @@ function alertTopics() {
 document.addEventListener("click", (e) => {
   const r = e.target.closest(".ab-chip"), t = e.target.closest(".ab-type");
   if (!r && !t) return;
+  abPick.touched = true;
   if (r) {
     const id = r.dataset.r;
     if (id === "all") abPick.resorts = new Set(abPick.resorts.has("all") ? [] : ["all"]);

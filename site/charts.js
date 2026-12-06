@@ -125,7 +125,7 @@ window.Charts = (() => {
     const vmax = Math.max(1, ...items.map((d) => d.value || 0));
     el.innerHTML = `<ol class="rank">${items.map((d, i) => {
       const t = `<b>${esc(d.label)}</b><br>${d.value == null ? "No reading" : `${fmt(d.value)} ${unit}`} new, ${esc(d.note)}`;
-      return `<li data-tip="${esc(t)}"><span class="i">${String(i + 1).padStart(2, "0")}</span><span class="nm">${esc(d.label)}</span>
+      return `<li data-tip="${esc(t)}"${d.hi ? ' class="hi"' : items.some((x) => x.hi) ? ' class="lo"' : ""}><span class="i">${String(i + 1).padStart(2, "0")}</span><span class="nm">${esc(d.label)}</span>
         <span class="v">${d.value == null ? "–" : fmt(d.value)}<small>${unit}</small></span>
         <span class="bar"><b style="width:${((d.value || 0) / vmax) * 100}%"></b></span></li>`;
     }).join("")}</ol>`;
