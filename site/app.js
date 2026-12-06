@@ -112,6 +112,8 @@ function scopeBar() {
   const what = r ? `Showing <b>${esc(r.name)}</b> only` : all ? "Showing <b>every resort</b>" : `Showing <b>${esc(area)}</b>: ${esc(scoped().map((x) => x.name).join(", "))}`;
   $("scope-bar").innerHTML = `<div class="sb-row"><span class="sb-what">${what}</span>${all ? "" : `<button class="sb-all" data-focus="">Show all resorts</button>`}</div>
     <div class="sb-chips" role="group" aria-label="Show one resort">${data.resorts.map(chip).join("")}</div>`;
+  const on = $("scope-bar").querySelector('.sb-chip[aria-pressed="true"]'), row = $("scope-bar").querySelector(".sb-chips");
+  if (on) row.scrollLeft = on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2;  // keep the picked resort in view on phones
 }
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-focus]"); if (!b) return;
