@@ -209,7 +209,7 @@ function chips() {
   $("chips").innerHTML = data.resorts.map((r) => {
     const sym = SYM[(r.verdict || {}).tone] || "fine";
     return `<button class="chip" data-id="${esc(r.id)}" aria-pressed="${r.id === picked}" aria-label="${esc(r.name)}: ${esc((r.verdict || {}).label || "")}">
-      <span class="av"><i class="sym ${sym}"></i></span>${esc(r.name)}<span class="tag ${sym}">${esc(shortTag(r))}</span></button>`;
+      <span class="av"><i class="sym ${sym}"></i></span>${esc(narrow() ? r.name.replace(/ Mountain$/, "") : r.name)}<span class="tag ${sym}">${esc(shortTag(r))}</span></button>`;
   }).join("");
 }
 $("chips").addEventListener("click", (e) => {
@@ -240,7 +240,7 @@ function placeChips(proj) {
     if (b.x + b.w > railLeft && b.y < railBottom) b.x = railLeft - b.w;
   }
   // relax overlaps (vertical nudges), a few passes
-  for (let pass = 0; pass < 6; pass++) {
+  for (let pass = 0; pass < 12; pass++) {
     boxes.sort((a, b) => a.y - b.y);
     for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
       const a = boxes[i], b = boxes[j];
@@ -503,8 +503,8 @@ function render() {
 function setupSupport() {
   if (C.name) $("site-name").textContent = C.name;
   if (C.kofiLink) {
-    for (const id of ["kofi-btn", "kofi-top", "kofi-banner", "kofi-float"]) $(id).href = C.kofiLink;
-    for (const id of ["kofi-top", "support", "support-banner", "kofi-float"]) $(id).hidden = false;
+    for (const id of ["kofi-btn", "kofi-top", "kofi-float"]) $(id).href = C.kofiLink;
+    for (const id of ["kofi-top", "support", "kofi-float"]) $(id).hidden = false;
     // floating button shows once you're past the map
     new IntersectionObserver(([e]) => $("kofi-float").classList.toggle("show", !e.isIntersecting)).observe(document.querySelector(".stage"));
   }

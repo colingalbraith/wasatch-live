@@ -129,9 +129,11 @@ a { color: #a9b8ff; text-underline-offset: 2px; }
 .detail .meta { color: var(--muted); font-size: 13px; }
 .detail .msg { margin: 14px 0; padding: 12px 14px; border-radius: var(--r-md); background: rgba(0,0,0,.25); border: 1px solid var(--line); font-size: 14px; color: #d9dcea; }
 .detail .msg b { color: var(--ink); font-weight: 600; }
-.detail .actions { display: flex; gap: 8px; }
+.detail .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.detail .actions > * { flex: 1 1 130px; white-space: nowrap; }
 .btn { flex: 1; text-align: center; text-decoration: none; padding: 11px 14px 9px; border-radius: 999px; font-weight: 600; font-size: 14px; background: #f2f3f8; color: #0b0b12; }
 .btn.ghost { background: rgba(255,255,255,.08); color: var(--ink); border: 1px solid var(--line); }
+button.btn { font: inherit; font-weight: 600; font-size: 14px; line-height: inherit; cursor: pointer; }
 .btn:hover { filter: brightness(1.08); }
 
 /* parking strip */
@@ -434,12 +436,6 @@ button.cam:hover .play { background: rgba(95,125,255,.6); }
   color: #fff; background: var(--kofi); text-decoration: none; white-space: nowrap; box-shadow: 0 8px 24px rgba(255,94,91,.25); transition: transform .15s, background .15s; }
 .kofi-btn::before { content: "\2615"; font-size: 17px; margin-top: -2px; }
 .kofi-btn:hover { background: #ff7472; transform: translateY(-1px); }
-.support-banner { display: flex; align-items: center; gap: 18px 22px; flex-wrap: wrap; margin: 0 0 48px; padding: 20px 22px; border-radius: 14px;
-  border: 1px solid rgba(255,94,91,.45); background: linear-gradient(100deg, rgba(255,94,91,.16), rgba(255,94,91,.04) 60%, rgba(18,18,30,.4)); }
-.support-banner[hidden] { display: none; }
-.support-banner .cup { font-size: 30px; line-height: 1; }
-.support-banner > div { flex: 1 1 320px; color: #d9dcea; font-size: 15px; }
-.support-banner b { color: var(--ink); font-weight: 600; }
 .support { border: 1px solid rgba(255,94,91,.45); border-radius: 14px; padding: 20px 22px; background: linear-gradient(100deg, rgba(255,94,91,.14), rgba(18,18,30,.4)); }
 .kofi-float { position: fixed; z-index: 40; right: 20px; bottom: 20px; display: inline-flex; align-items: center; gap: 7px; height: 44px; padding: 0 18px; border-radius: 999px;
   font-weight: 600; font-size: 14px; color: #fff; background: var(--kofi); text-decoration: none; box-shadow: 0 10px 30px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.08);
@@ -481,7 +477,7 @@ button.cam:hover .play { background: rgba(95,125,255,.6); }
   #terrain, .leaders, .chips { position: relative; height: 40vh; min-height: 300px; }
   .leaders, .chips { position: absolute; top: 0; left: 0; right: 0; height: 40vh; min-height: 300px; }
   .sample { left: 16px; }
-  .rail { position: static; width: auto; margin: 0 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .rail { position: static; width: auto; margin: 0 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); background: none; border-radius: 0; }
   .rail li + li { opacity: 1; }
   .rail li .v { font-size: 17px; letter-spacing: .03em; }
   .rail li .n { display: none; }
@@ -490,6 +486,21 @@ button.cam:hover .play { background: rgba(95,125,255,.6); }
   .lots { position: static; margin: 20px 16px 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
   .below { padding: 48px 16px 0; }
   .scope-bar { margin: -20px -16px 24px; padding: 10px 16px; }
+  /* header: logo + both buttons on one row, canyons below */
+  .top { flex-wrap: wrap; gap: 8px 10px; }
+  .top-right { gap: 8px; }
+  .top .kofi-pill, .top .cta { height: 34px; padding: 0 12px; font-size: 13px; }
+  .top .cta { padding-left: 10px; }
+  .logo { font-size: 17px; }
+  /* map chips: name only, the picked resort keeps its tag */
+  .chip { font-size: 13px; gap: 6px; padding: 3px 9px 3px 3px; }
+  .chip .av { width: 22px; height: 22px; }
+  .chip .tag { display: none; }
+  .chip[aria-pressed="true"] .tag { display: inline-block; }
+  /* lots strip: full-width rows instead of half-empty columns */
+  .lots { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  /* floating support: no slide animation (iOS toolbar resizes made it jump) */
+  .kofi-float { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); height: 40px; padding: 0 15px; font-size: 13px; transform: none; transition: opacity .2s; }
   .grid2 { grid-template-columns: 1fr; }
   .panel { padding: 16px 0 8px; }
   .cols { display: none; }
