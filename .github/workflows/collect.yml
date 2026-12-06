@@ -1,0 +1,109 @@
+# Collect every 10 minutes on GitHub's servers and publish the site to GitHub Pages.
+# Free for public repos. History and alert state live on the `state` branch
+# (its commits also keep the schedule from being paused for inactivity).
+name: collect
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write   # push the state branch
+  actions: write    # monthly keep-alive below
+  pages: write
+  id-token: write
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      UDOT_KEY: ${{ secrets.UDOT_KEY }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      ALERTS: ${{ vars.ALERTS || 'dry' }}
+      NTFY_PREFIX: ${{ vars.NTFY_PREFIX || 'wasatch-live' }}
+      SITE_URL: ${{ vars.SITE_URL }}
+      VISION: ${{ vars.VISION || 'on' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Restore history and alert state
+        run: |
+          if git fetch --depth 1 origin state 2>/dev/null; then
+            git --work-tree=. checkout FETCH_HEAD -- data || true
+            git reset -q
+          fi
+          mkdir -p data/history data/cache data/models
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: |
+          sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q --extra-index-url https://download.pytorch.org/whl/cpu torch torchvision
+          pip install -q -r requirements.txt
+          python -m playwright install --with-deps chromium >/dev/null
+
+      - name: Cache detector weights
+        uses: actions/cache@v4
+        with:
+          path: data/models
+          key: yolo11m-v1
+
+      - name: Download detector weights
+        run: |
+          [ -f data/models/yolo11m.pt ] || curl -sSL -o data/models/yolo11m.pt \
+            https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11m.pt
+
+      - name: Collect
+        run: |
+          flags=""
+          [ "$VISION" = "on" ] || flags="--no-vision"
+          python -m collector.collect $flags
+
+      - name: Save history and alert state
+        run: |
+          set -e
+          tmp=$(mktemp -d)
+          mkdir -p "$tmp/data/cache"
+          cp -r data/history "$tmp/data/" 2>/dev/null || true
+          cp data/latest.json "$tmp/data/" 2>/dev/null || true
+          cp data/cache/*.json "$tmp/data/cache/" 2>/dev/null || true
+          cd "$tmp"
+          git init -q -b state
+          git config user.name "wasatch-live-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "state $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" state
+
+      - name: Keep the schedule alive
+        # GitHub pauses scheduled workflows after 60 days without repo activity;
+        # re-enabling resets that timer (same trick as liskin/gh-workflow-keepalive).
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(date -u +%d%H)" = "0112" ] && [ "$(date -u +%M)" -lt 10 ]; then
+            gh api -X PUT "repos/${{ github.repository }}/actions/workflows/collect.yml/enable"
+          fi
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - id: deploy
+        uses: actions/deploy-pages@v4

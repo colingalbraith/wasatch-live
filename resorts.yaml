@@ -1,0 +1,277 @@
+# Salt Lake City area resorts.
+# lat/lon = base area (approx). Pages are rendered with a headless browser by
+# collector/resort_pages.py; run `python -m collector.discover` once to confirm
+# each URL and find webcam image URLs + JSON feeds behind the pages.
+# Parking rules from skiutah.com/resources/ski-resort-parking (2026-27 season).
+
+resorts:
+  - id: alta
+    name: Alta
+    area: Little Cottonwood
+    road: SR-210
+    lat: 40.5884
+    lon: -111.6386
+    skiers_only: true
+    logo: logos/alta.png           # served from site/, links to the resort
+    pages:
+      status: https://www.alta.com/lift-terrain-status
+      webcams: https://www.alta.com/weather#mountain-cams
+      weather: https://www.alta.com/weather
+      parking: https://www.alta.com/parking-and-road
+    parking:
+      rule: "Reservation Fri-Sun + holidays, 8am-1pm"
+      book: https://altaparking.com
+      price: "$25 ($10 w/ online lift ticket), passholders free"
+
+  - id: snowbird
+    name: Snowbird
+    area: Little Cottonwood
+    road: SR-210
+    lat: 40.5830
+    lon: -111.6556
+    logo: logos/snowbird.png           # served from site/, links to the resort
+    pages:
+      status: https://www.snowbird.com/the-mountain/mountain-report/
+      webcams: https://www.snowbird.com/the-mountain/webcams/view-all-webcams/
+      parking: https://www.snowbird.com/parking/
+    parking:
+      rule: "Paid; reservation optional"
+      book: https://snowbird.wasatchparking.com
+      price: "from $30/vehicle"
+
+  - id: brighton
+    name: Brighton
+    area: Big Cottonwood
+    road: SR-190
+    lat: 40.5980
+    lon: -111.5832
+    logo: logos/brighton.png           # served from site/, links to the resort
+    youtube_channel: https://www.youtube.com/@brightonresort9647/streams
+    youtube:          # official resort livestreams (embedded, never re-hosted)
+      - {id: "4a-3iEM7bHk", label: "Parking Lot", lot: true}
+      - {id: "uZ24vqOWEkQ", label: "Molly Green's View"}
+      - {id: "N-d3MuOagLg", label: "Milly Express"}
+      - {id: "vMwQRjlfqtA", label: "Explorer Lift"}
+      - {id: "Y4jUF38n3gM", label: "Majestic Uphill"}
+      - {id: "Zv8HYwaXjBg", label: "Top of Crest Lift"}
+    pages:
+      status: https://brightonresort.com/conditions
+      webcams: https://brightonresort.com/conditions
+      parking: https://brightonresort.com/parking
+    parking:
+      rule: "Reservation Fri-Sun + holidays"
+      book: https://brightonresort.com/parking
+      price: "$25 (1-3 people), $10 (4+), passholders free"
+
+  - id: solitude
+    name: Solitude
+    area: Big Cottonwood
+    road: SR-190
+    lat: 40.6199
+    lon: -111.5919
+    logo: logos/solitude.png           # served from site/, links to the resort
+    youtube_channel: https://www.youtube.com/@SolitudeMountain/streams
+    youtube:          # official resort livestreams (embedded, never re-hosted)
+      - {id: "k5Lg7GsnMRs", label: "Moonbeam Parking Lot", lot: true}
+      - {id: "lkEM6EC8NVA", label: "Snow Stake"}
+      - {id: "ta-4QZbfMXc", label: "Honeycomb Canyon"}
+      - {id: "NSiItCGabfo", label: "Moonbeam Lift Line"}
+      - {id: "l2X9DlRzX54", label: "Apex Express & Sunrise Lift Lines"}
+      - {id: "oWaG8txpW1c", label: "Eagle Express Lift Line"}
+      - {id: "xNER0JHrqLg", label: "Powderhorn"}
+      - {id: "yeoBog_kSzc", label: "Powderhorn II Lift Line"}
+      - {id: "Yx3QmuKfwjY", label: "Link Lift Line"}
+      - {id: "Lnznapxh2xM", label: "Sunshine Bowl"}
+    pages:
+      status: https://www.solitudemountain.com/mountain-and-village/conditions-and-maps
+      webcams: https://www.solitudemountain.com/mountain-and-village/webcams
+      parking: https://www.solitudemountain.com/plan-your-trip/getting-here/parking
+    parking:
+      rule: "Free reservation, weekend + holiday mornings before 11am"
+      book: https://www.solitudemountain.com/plan-your-trip/getting-here/parking
+      price: "free"
+
+  - id: parkcity
+    name: Park City Mountain
+    area: Park City
+    road: SR-224
+    lat: 40.6514
+    lon: -111.5080
+    logo: logos/parkcity.png           # served from site/, links to the resort
+    pages:
+      status: https://www.parkcitymountain.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx
+      webcams: https://www.parkcitymountain.com/the-mountain/mountain-conditions/mountain-cams.aspx
+      parking: https://www.parkcitymountain.com/explore-the-resort/during-your-stay/parking.aspx
+    parking:
+      rule: "Reservation daily before noon (Mountain Village lots)"
+      book: https://parkatparkcitymountain.com
+      price: "$29/day surface, $50 garage"
+
+  - id: deervalley
+    name: Deer Valley
+    area: Park City
+    road: US-40
+    lat: 40.6374
+    lon: -111.4783
+    skiers_only: true
+    logo: logos/deervalley.png           # served from site/, links to the resort
+    youtube_channel: https://www.youtube.com/@deervalley/streams
+    youtube:          # official resort livestreams (embedded, never re-hosted)
+      - {id: "r8qiPv9XCOM", label: "Empire Express"}
+      - {id: "k8NiVrlQACQ", label: "Park Peak Snow Stake"}
+      - {id: "4vi7EiWba7E", label: "Ontario Snow Stake"}
+      - {id: "nJ54gJejVu4", label: "Snow Park Lodge"}
+      - {id: "uE_ent5rC3Y", label: "Silver Lake Lodge"}
+      - {id: "XZjubaPbamE", label: "Revelator Express"}
+      - {id: "sAjdqw-lzgI", label: "Sultan Express"}
+      - {id: "RaX_MhXETq4", label: "Hoodoo Express"}
+      - {id: "iNdfTLilLlU", label: "Sterling Express"}
+      - {id: "0shWeR7Fvpg", label: "Galena Express"}
+    pages:
+      status: https://www.deervalley.com/explore-the-mountain/lift-and-trail-status
+      webcams: https://www.deervalley.com/explore-the-mountain/webcams
+      parking: https://www.deervalley.com/plan-your-trip/getting-here/parking
+    parking:
+      rule: "Paid at Jordanelle base, QR code"
+      book: https://www.deervalley.com/plan-your-trip/getting-here/parking
+      price: "$25 weekday / $40 weekend (<=2 people)"
+
+  - id: snowbasin
+    name: Snowbasin
+    area: Ogden Valley
+    road: SR-226
+    lat: 41.2160
+    lon: -111.8569
+    logo: logos/snowbasin.png           # served from site/, links to the resort
+    pages:
+      status: https://www.snowbasin.com/the-mountain/mountain-report/
+      webcams: https://www.snowbasin.com/the-mountain/web-cams/
+    parking:
+      rule: "Free, no reservation"
+      price: "free"
+
+  - id: powdermountain
+    name: Powder Mountain
+    area: Ogden Valley
+    road: SR-158
+    lat: 41.3790
+    lon: -111.7807
+    logo: logos/powdermountain.svg           # served from site/, links to the resort
+    pages:
+      status: https://powdermountain.com/conditions
+      webcams: https://powdermountain.com/conditions#webcams
+    parking:
+      rule: "First come, first served"
+      price: "$12 weekends + holidays"
+
+  - id: sundance
+    name: Sundance
+    area: Provo Canyon
+    road: SR-92
+    lat: 40.3929
+    lon: -111.5888
+    logo: logos/sundance.png           # served from site/, links to the resort
+    pages:
+      status: https://www.sundanceresort.com/mountain-report/
+      webcams: https://www.sundanceresort.com/webcams/
+    parking:
+      rule: "Lot A reservation; Mountain Camp lots first come"
+      book: https://parksundanceresort.com
+      price: "Lot A $55 reserved / $45 on-demand"
+
+# Road keywords used to match UDOT road-condition segments to each canyon road.
+# UDOT road-condition segments on the drive from Salt Lake to each resort.
+# The worst restriction along the drive is shown; names must match UDOT's
+# RoadwayName exactly (substring). Road cams are kept only on these routes
+# (plus cam_routes).
+roads:
+  SR-210:
+    segments: ["SR-210 Mouth of Little Cottonwood to SR-190", "SR-210 Upper Little Cottonwood Canyon"]
+  SR-190:
+    segments: ["SR-190 Big Cottonwood Canyon Mouth to Spruces", "SR-190 Spruces and above"]
+  SR-224:
+    segments: ["I-80 Parleys Canyon", "I-80 Parleys Summit", "I-80 Jeremy Ranch to US 40", "SR-224 Kimball Jct to Park City"]
+  US-40:   # Deer Valley: Parleys, then SR-224 through town or US-40 to Mayflower
+    segments: ["I-80 Parleys Canyon", "I-80 Parleys Summit", "SR-224 Kimball Jct to Park City",
+               "SR-224 Park City to Empire Pass", "US-40 Silver Ck Jct to Mayflower Summit"]
+  SR-226:
+    segments: ["SR-226 to Snowbasin"]
+    cam_routes: ["SR-167", "SR-39", "I-84"]
+  SR-158:
+    segments: ["SR-39 Ogden to Jct. SR-167", "SR-158 to Powder Mountain"]
+  SR-92:   # not "SR-92 American Fork Canyon": the Alpine Loop is closed all winter
+    segments: ["US-189 Provo Canyon", "SR-92 to Sundance"]
+
+# Canyon drives: live drive time from UDOT's travel-time signs (first sign
+# showing a time wins) and road weather from UDOT stations, listed bottom to top.
+drives:
+  - id: lcc
+    name: Little Cottonwood
+    resorts: [alta, snowbird]
+    signs:
+      - {sign: "6200 S / SR-190 @ 3200 E", match: "LITTLE COTTONWOOD CANYON TOP", from: "6200 S & Wasatch Blvd"}
+      - {sign: "9400 S / SR-209 @ 1700 E", match: "LITTLE COTTONWOOD CANYON TOP", from: "9400 S & 1700 E"}
+    stations: ["SR-210 @ Powerhouse", "SR-210 @ White Pine", "SR-210 @ Alta"]
+  - id: bcc
+    name: Big Cottonwood
+    resorts: [brighton, solitude]
+    signs:
+      - {sign: "6200 S / SR-190 @ 3200 E", match: "BIG COTTONWOOD CANYON TOP", from: "6200 S & Wasatch Blvd"}
+      - {sign: "9400 S / SR-209 @ 1700 E", match: "BIG COTTONWOOD CANYON TOP", from: "9400 S & 1700 E"}
+    stations: ["SR-190 @ Torpedo Hill", "SR-190 @ S-Turns", "SR-190 @ Cardiff", "SR-190 @ MP 16 Brighton"]
+  - id: pc
+    name: Parleys to Park City
+    resorts: [parkcity, deervalley]
+    to: Park City
+    signs:
+      - {sign: "I-80 EB @ 1900 E", match: "PARK CITY", from: "I-80 at 1900 E"}
+      - {sign: "I-80 EB @ Mouth of Parley", match: "PARK CITY", from: "mouth of Parleys"}
+    stations: ["I-80 @ MP 128 Mouth of Parleys", "I-80 @ Parleys Canyon Quarry EB", "I-80 @ MP 132 Mt. Aire EB",
+               "I-80 @ MP 136 Lambs Canyon EB", "I-80 @ Parleys Summit", "I-80 @ Kimball Jct", "SR-224 @ Meadows Drive"]
+
+# Parking-lot cameras for car counting. Fill these in after running
+# `python -m collector.discover` (finds webcam image URLs) and
+# opening site/calibrate.html to draw each lot polygon on a frame.
+# Example shape (disabled until image_url + polygon are real):
+lot_cams:
+  # YouTube lot livestreams, read every collector run. Each lot is split into zones:
+  #   count  - YOLO boxes each car (near/middle rows, where cars are separable)
+  #   cover  - share of the zone that isn't snow, vs snow_ref (open snow in the same
+  #            frame); for rows packed too tightly to separate. full_cover = cover
+  #            when that zone is full (gaps between cars keep it below 1).
+  # capacity = cars that fit in the zone, counted by eye from the camera frame.
+  # Re-check on a full weekend morning; the site's boxed frame shows each zone.
+  - resort: brighton
+    lot: Main lot
+    youtube: "4a-3iEM7bHk"
+    focus: [0.0, 0.25, 1.0, 0.45]          # far rows: extra zoomed detection
+    snow_ref: [[0.40, 0.38], [0.65, 0.38], [0.65, 0.43], [0.40, 0.43]]
+    zones:
+      - name: Near rows
+        polygon: [[0.0, 0.45], [1.0, 0.45], [1.0, 0.88], [0.0, 0.88]]
+        capacity: 44
+      - name: Lodge row
+        polygon: [[0.37, 0.27], [0.76, 0.27], [0.76, 0.37], [0.37, 0.37]]
+        capacity: 20
+      - name: Tree row
+        method: cover
+        polygon: [[0.0, 0.40], [0.13, 0.355], [0.33, 0.315], [0.34, 0.345], [0.14, 0.395], [0.0, 0.455]]
+        capacity: 30
+        full_cover: 0.85
+  - resort: solitude
+    lot: Moonbeam lot
+    youtube: "k5Lg7GsnMRs"
+    focus: [0.30, 0.47, 1.0, 0.62]
+    snow_ref: [[0.20, 0.75], [0.45, 0.75], [0.45, 0.90], [0.20, 0.90]]
+    zones:
+      - name: Back rows
+        method: cover
+        polygon: [[0.15, 0.46], [0.30, 0.46], [0.44, 0.49], [0.44, 0.53], [0.30, 0.56], [0.18, 0.58], [0.15, 0.56]]
+        capacity: 110
+        full_cover: 0.88
+      - name: Center rows
+        polygon: [[0.44, 0.50], [0.77, 0.54], [0.77, 0.69], [0.48, 0.77], [0.37, 0.77], [0.33, 0.58], [0.44, 0.53]]
+        capacity: 70
+      - name: East rows
+        polygon: [[0.77, 0.64], [1.0, 0.64], [1.0, 0.83], [0.77, 0.83]]
+        capacity: 16

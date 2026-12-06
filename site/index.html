@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Wasatch Live: Salt Lake ski conditions, parking and canyon roads</title>
+  <meta name="description" content="Live calls for Alta, Snowbird, Brighton, Solitude, Park City, Deer Valley, Snowbasin, Powder Mountain and Sundance from snow, parking and canyon road data.">
+  <link rel="preload" href="fonts/overpass-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/overpass-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="vendor/three.module.min.js">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#07070c">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="top">
+      <a class="logo" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 9 7l4 7 3-4 6 10z"/></svg><span id="site-name">Wasatch Live</span></a>
+      <nav class="areas" id="areas" aria-label="Choose a canyon"></nav>
+      <div class="top-right">
+        <span class="updated" id="updated"></span>
+        <a class="kofi-pill" id="kofi-top" href="#" target="_blank" rel="noopener" hidden>Support</a>
+        <a class="cta" href="#alerts">Free alerts</a>
+      </div>
+    </header>
+
+    <section class="stage" aria-label="Map of the Wasatch with live resort calls">
+      <canvas id="terrain" aria-hidden="true"></canvas>
+      <svg class="leaders" id="leaders" aria-hidden="true"></svg>
+      <div class="chips" id="chips"></div>
+
+      <p id="offmap" class="offmap" hidden></p>
+      <p id="sample-banner" class="sample" hidden>Demo data. Nothing here is a real reading yet.</p>
+
+      <ol class="rail" id="rail"></ol>
+
+      <div class="dock">
+        <div class="headline" id="headline"></div>
+        <figure class="glass forecast">
+          <figcaption id="fc-title">Snow on the way</figcaption>
+          <div class="chart" id="fc-chart"></div>
+        </figure>
+        <aside class="glass detail" id="detail"></aside>
+      </div>
+
+      <ul class="lots" id="lots-strip" aria-label="Parking right now"></ul>
+    </section>
+  </div>
+
+  <main class="below">
+    <aside class="support-banner" id="support-banner" hidden>
+      <span class="cup" aria-hidden="true">&#9749;</span>
+      <div><b>Free, no ads, no paywall.</b> Wasatch Live runs on donations. If it saved you a drive or a parking headache, chip in for the servers and coffee.</div>
+      <a class="kofi-btn" id="kofi-banner" href="#" target="_blank" rel="noopener">Support on Ko-fi</a>
+    </aside>
+
+    <section class="drives-wrap" id="drives-wrap" aria-labelledby="drives-title" hidden>
+      <div class="panel-head"><h2 id="drives-title">Canyon drives, live</h2><span class="n">04</span>
+        <p>Drive time to the top of each canyon from UDOT's road signs, and road temperature from the weather stations along the way.</p></div>
+      <div class="drive-grid" id="drives"></div>
+      <figure class="panel wide drive-chart">
+        <figcaption><h3>Drive time today</h3><p>Minutes from the valley, read every 10 minutes. Leave before the line bends up.</p></figcaption>
+        <div class="legend" id="drive-legend"></div>
+        <div class="chart" id="drive-chart"></div>
+      </figure>
+    </section>
+
+    <section class="lotcams-wrap" id="lotcams-wrap" aria-labelledby="lotcams-title">
+      <div class="panel-head"><h2 id="lotcams-title">Parking lots, live</h2><span class="n">05</span>
+        <p>Every car in the lot, counted from the resort's own livestream. Flip to Live to watch it now.</p></div>
+      <div class="lotcam-grid" id="lotcams"></div>
+    </section>
+
+    <section class="grid2">
+      <figure class="glass panel wide">
+        <figcaption><h2>Snow on the way, every canyon</h2><span class="n">06</span><p>Forecast snowfall in six-hour blocks, next three days. Dot marks each canyon's peak.</p></figcaption>
+        <div class="chart" id="storm-chart"></div>
+      </figure>
+      <figure class="glass panel">
+        <figcaption><h2>New snow, last 24 hours</h2><span class="n">07</span><p>By resort, deepest first.</p></figcaption>
+        <div class="chart" id="newsnow-chart"></div>
+      </figure>
+      <figure class="glass panel">
+        <figcaption><h2>Lots filling this morning</h2><span class="n">08</span><p>Share of spaces taken, counted from lot webcams.</p></figcaption>
+        <div class="legend" id="lots-legend"></div>
+        <div class="chart" id="lots-chart"></div>
+      </figure>
+    </section>
+
+    <section class="cams-wrap" aria-labelledby="cams-title">
+      <div class="panel-head"><h2 id="cams-title">Webcams</h2><span class="n">09</span>
+        <p>Official resort livestreams, playing live and muted while on screen. Other resorts' cams open on their own site.</p></div>
+      <div id="cams"></div>
+    </section>
+
+    <section class="board-wrap" aria-labelledby="board-title">
+      <div class="board-head">
+        <h2 id="board-title">Every resort</h2>
+        <ul class="key" aria-label="What the symbols mean">
+          <li><i class="sym go"></i>Go</li><li><i class="sym fine"></i>Fine</li><li><i class="sym tough"></i>Act fast</li><li><i class="sym stop"></i>Full or closed</li>
+        </ul>
+      </div>
+      <div id="board"></div>
+    </section>
+
+    <section class="alerts" id="alerts" aria-labelledby="alerts-title">
+      <div class="panel-head"><h2 id="alerts-title">Free alerts on your phone</h2>
+        <p>Choose your resorts and what you care about. No account, no email, nothing to pay.</p></div>
+      <div class="alert-builder">
+        <div class="ab-step"><span class="i">01</span><div><h3>Install the free ntfy app</h3>
+          <p><a href="https://apps.apple.com/app/ntfy/id1625396347" target="_blank" rel="noopener">iPhone</a> ·
+             <a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">Android</a> ·
+             <a href="https://docs.ntfy.sh/subscribe/phone/" target="_blank" rel="noopener">how it works</a></p></div></div>
+        <div class="ab-step"><span class="i">02</span><div><h3>Pick resorts</h3><div class="ab-chips" id="ab-resorts"></div></div></div>
+        <div class="ab-step"><span class="i">03</span><div><h3>Pick alerts</h3><div class="ab-types" id="ab-types"></div></div></div>
+        <div class="ab-step"><span class="i">04</span><div><h3>Subscribe</h3><p id="ab-hint"></p><div class="ab-subs" id="ab-subs"></div></div></div>
+      </div>
+      <p class="ab-rules">Quiet 9pm to 5am (road closures still come through). At most 3 alerts per resort a day. Nothing to sign up for, and unsubscribing is deleting the topic in the app.</p>
+      <div class="support" id="support" hidden>
+        <p><b>Free, and kept running by donations.</b> If it saved you a parking headache, buy me a coffee.</p>
+        <a class="kofi-btn" id="kofi-btn" href="#" target="_blank" rel="noopener">Support on Ko-fi</a>
+      </div>
+    </section>
+
+    <footer class="colophon">
+      <p>Data from the <a href="https://www.weather.gov/">National Weather Service</a>, <a href="https://www.nrcs.usda.gov/programs-initiatives/sswsf-snow-survey-and-water-supply-forecasting-program">USDA SNOTEL</a> snow stations, <a href="https://udottraffic.utah.gov/">UDOT Traffic</a> and each resort's public pages. 3D terrain: U.S. Geological Survey 3DEP elevation via <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a> by Mapzen on AWS Open Data; heightmap prepared by <a href="https://github.com/davezagin-max/ridgeline">Ridgeline</a> (MIT). New snow is the resort's report when available, otherwise the 24-hour depth change at the closest SNOTEL station.</p>
+      <p>Not affiliated with any resort. Check <a href="https://cottonwoodcanyons.udot.utah.gov/">UDOT Cottonwood Canyons</a> before you drive.</p>
+    </footer>
+  </main>
+
+  <a class="kofi-float" id="kofi-float" href="#" target="_blank" rel="noopener" hidden aria-label="Support Wasatch Live on Ko-fi"><span aria-hidden="true">&#9749;</span> Support</a>
+  <div class="tip" id="tip" role="tooltip" hidden></div>
+  <script src="charts.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

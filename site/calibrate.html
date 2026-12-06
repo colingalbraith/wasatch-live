@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lot Calibrator</title>
+<style>
+  :root { --bg:#f4f6f8; --ink:#0f1b2a; --muted:#5b6b7e; --line:#d6dde6; --accent:#1f6feb; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0b1119; --ink:#e8eef5; --muted:#93a3b5; --line:#2a3646; --accent:#5b9dff; } }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.5 system-ui, sans-serif; }
+  main { max-width:1100px; margin:0 auto; padding:16px; }
+  h1 { font-size:20px; margin:8px 0; } p { color:var(--muted); margin:4px 0 12px; }
+  .bar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+  input, button { font:inherit; padding:7px 10px; border-radius:8px; border:1px solid var(--line); background:transparent; color:var(--ink); }
+  input[type=text] { flex:1 1 320px; } button { cursor:pointer; } button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .stage { position:relative; display:inline-block; max-width:100%; border-radius:8px; overflow:hidden; background:var(--line); }
+  .stage img { display:block; max-width:100%; }
+  svg { position:absolute; inset:0; width:100%; height:100%; cursor:crosshair; }
+  textarea { width:100%; min-height:150px; font:12.5px ui-monospace, monospace; padding:10px; border-radius:8px; border:1px solid var(--line); background:transparent; color:var(--ink); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Parking-lot calibrator</h1>
+  <p>Load a lot webcam frame (URL or file), click the lot's corners in order, set capacity, then paste the snippet into <code>lot_cams</code> in resorts.yaml.</p>
+  <div class="bar">
+    <input type="text" id="url" placeholder="Webcam image URL">
+    <button id="loadUrl">Load URL</button>
+    <input type="file" id="file" accept="image/*">
+  </div>
+  <div class="bar">
+    <input type="text" id="resort" placeholder="resort id (e.g. brighton)" style="flex:0 1 200px">
+    <input type="text" id="lot" placeholder="lot name" style="flex:0 1 200px">
+    <input type="number" id="cap" placeholder="capacity (cars)" style="width:150px">
+    <button id="undo">Undo point</button><button id="clear">Clear</button>
+  </div>
+  <div class="stage" id="stage"><img id="img" alt=""><svg id="svg" viewBox="0 0 1 1" preserveAspectRatio="none"></svg></div>
+  <h2 style="font-size:15px;margin:16px 0 6px">Snippet</h2>
+  <textarea id="out" readonly></textarea>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let pts = [];
+function draw() {
+  const p = pts.map(([x, y]) => `${x},${y}`).join(" ");
+  $("svg").innerHTML = `<polygon points="${p}" fill="rgba(31,111,235,.25)" stroke="#1f6feb" stroke-width="0.004"/>` +
+    pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="0.008" fill="#1f6feb"/>`).join("");
+  const url = $("url").value || "<image_url>";
+  $("out").value = `  - resort: ${$("resort").value || "<resort_id>"}\n    lot: ${$("lot").value || "Main lot"}\n    image_url: ${url}\n    capacity: ${$("cap").value || "<cars when full>"}\n    polygon: ${JSON.stringify(pts)}`;
+}
+$("svg").addEventListener("click", e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  pts.push([+((e.clientX - r.left) / r.width).toFixed(4), +((e.clientY - r.top) / r.height).toFixed(4)]);
+  draw();
+});
+$("loadUrl").onclick = () => { $("img").src = $("url").value; pts = []; draw(); };
+$("file").onchange = e => { const f = e.target.files[0]; if (f) { $("img").src = URL.createObjectURL(f); pts = []; draw(); } };
+$("undo").onclick = () => { pts.pop(); draw(); };
+$("clear").onclick = () => { pts = []; draw(); };
+["resort", "lot", "cap", "url"].forEach(id => $(id).addEventListener("input", draw));
+draw();
+</script>
+</body>
+</html>
