@@ -261,6 +261,7 @@ lot_cams:
   - resort: solitude
     lot: Moonbeam lot
     youtube: "k5Lg7GsnMRs"
+    thumbnail: true                        # live thumbnail is a real frame (Brighton's is a logo card)
     focus: [0.30, 0.47, 1.0, 0.62]
     snow_ref: [[0.20, 0.75], [0.45, 0.75], [0.45, 0.90], [0.20, 0.90]]
     zones:

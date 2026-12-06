@@ -205,6 +205,22 @@ def youtube_frames(video_id, n=3, gap_s=4, max_height=1080):
     return frames
 
 
+def lot_frames(cam):
+    """Frames for one lot cam. YouTube blocks stream downloads from cloud servers
+    ("confirm you're not a bot"), so when that fails and the channel publishes a
+    real live thumbnail (thumbnail: true in resorts.yaml), count from that instead:
+    one 1280x720 frame YouTube refreshes every few minutes."""
+    if not cam.get("youtube"):
+        return [fetch_frame(cam["image_url"])]
+    try:
+        return youtube_frames(cam["youtube"])
+    except Exception:  # noqa: BLE001
+        if not cam.get("thumbnail"):
+            raise
+        import time
+        return [fetch_frame(f"https://i.ytimg.com/vi/{cam['youtube']}/maxresdefault_live.jpg?t={int(time.time())}")]
+
+
 def fetch_frame(url):
     import cv2
     r = http_get(url, as_json=False, timeout=20)
@@ -306,7 +322,7 @@ def measure(lot_cams):
     for cam in lot_cams or []:
         res = {"lot": cam["lot"], "image": cam.get("image_url"), "youtube": cam.get("youtube")}
         try:
-            imgs = youtube_frames(cam["youtube"]) if cam.get("youtube") else [fetch_frame(cam["image_url"])]
+            imgs = lot_frames(cam)
             # median over a few frames: people walking past or one missed car don't swing it
             runs = []
             for im in imgs:
