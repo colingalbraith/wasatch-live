@@ -246,18 +246,24 @@ lot_cams:
     youtube: "4a-3iEM7bHk"
     focus: [0.0, 0.25, 1.0, 0.45]          # far rows: extra zoomed detection
     snow_ref: [[0.40, 0.38], [0.65, 0.38], [0.65, 0.43], [0.40, 0.43]]
+    # Calibrated 2026-12-06 on nine frames from 9:07 (back lot plowed and empty)
+    # through 1:24 (packed) to 5:13 (emptying). edges = edge-pixel share at 1280 px.
     zones:
       - name: Near rows
-        polygon: [[0.0, 0.45], [1.0, 0.45], [1.0, 0.88], [0.0, 0.88]]
+        polygon: [[0.0, 0.47], [1.0, 0.47], [1.0, 0.86], [0.0, 0.86]]
         capacity: 44
-      - name: Lodge row
-        polygon: [[0.37, 0.27], [0.76, 0.27], [0.76, 0.37], [0.37, 0.37]]
-        capacity: 20
-      - name: Tree row
-        method: cover
-        polygon: [[0.0, 0.40], [0.13, 0.355], [0.33, 0.315], [0.34, 0.345], [0.14, 0.395], [0.0, 0.455]]
-        capacity: 30
-        full_cover: 0.85
+      - name: Middle rows
+        method: edges
+        polygon: [[0.0, 0.41], [0.13, 0.38], [0.30, 0.375], [0.76, 0.375], [0.86, 0.41], [1.0, 0.45], [1.0, 0.47], [0.0, 0.47]]
+        capacity: 90
+        edge_empty: 0.047
+        edge_full: 0.23
+      - name: Back lot
+        method: edges
+        polygon: [[0.22, 0.355], [0.36, 0.30], [0.66, 0.30], [0.76, 0.36], [0.76, 0.375], [0.22, 0.375]]
+        capacity: 110
+        edge_empty: 0.115
+        edge_full: 0.28
   - resort: solitude
     lot: Moonbeam lot
     youtube: "k5Lg7GsnMRs"

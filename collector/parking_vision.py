@@ -157,6 +157,22 @@ def snow_cover(img, poly, ref_poly):
     return len(occ) / max(1, len(cells)), occ, block
 
 
+def edge_density(img, poly):
+    """Share of edge pixels inside a polygon, measured at 1280 px wide so the
+    numbers don't depend on stream resolution. Packed far rows are a dense mesh
+    of roofs, windows and gaps; plowed snow is smooth. Robust to sun, shade and
+    dusk tint, which fool a colour test. Returns (density, edge pixels at 1280 wide)."""
+    import cv2
+    h, w = img.shape[:2]
+    small = cv2.resize(img, (1280, round(h * 1280 / w)), interpolation=cv2.INTER_AREA) if w != 1280 else img
+    H, W = small.shape[:2]
+    g = cv2.GaussianBlur(cv2.cvtColor(small, cv2.COLOR_BGR2GRAY), (3, 3), 0)
+    e = cv2.Canny(g, 50, 130) > 0
+    mask = np.zeros((H, W), np.uint8)
+    cv2.fillPoly(mask, [np.array([[int(x * W), int(y * H)] for x, y in poly], np.int32)], 1)
+    return float(e[mask > 0].mean()), (e & (mask > 0)), W / w
+
+
 def read_zones(img, cam):
     """Estimate cars per zone. Returns (zones, boxes drawn).
     zone: {name, method, capacity, cars, fill, polygon}"""
@@ -166,7 +182,12 @@ def read_zones(img, cam):
     out, drawn = [], []
     for z in zones:
         cap = z["capacity"]
-        if z.get("method") == "cover":
+        if z.get("method") == "edges":
+            # calibrated on a full day of frames: edge_empty = plowed and empty, edge_full = packed
+            dens, emask, sc = edge_density(img, z["polygon"])
+            fill = min(1.0, max(0.0, (dens - z["edge_empty"]) / (z["edge_full"] - z["edge_empty"])))
+            cars, extra = round(fill * cap), {"edges": round(dens, 3), "emask": emask, "scale": sc}
+        elif z.get("method") == "cover":
             cov, occ, block = snow_cover(img, z["polygon"], cam["snow_ref"])
             fill = min(1.0, cov / z.get("full_cover", 0.85))
             cars, extra = round(fill * cap), {"cover": round(cov, 2), "blocks": occ, "block": block}
@@ -296,6 +317,13 @@ def save_annotated(img, boxes, zones, path, width=1280):
             for x, y in z["blocks"]:
                 cv2.rectangle(shade, (x, y), (x + z["block"], y + z["block"]), PINK, -1)
             out = cv2.addWeighted(shade, 0.35, out, 0.65, 0)
+        elif z["method"] == "edges" and z.get("emask") is not None:
+            m = z["emask"]
+            if m.shape[:2] != (h, w):
+                m = cv2.resize(m.astype(np.uint8), (w, h), interpolation=cv2.INTER_NEAREST) > 0
+            m = cv2.dilate(m.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
+            shade = out.copy(); shade[m] = PINK
+            out = cv2.addWeighted(shade, 0.35, out, 0.65, 0)
     for x1, y1, x2, y2, *_ in boxes:
         cv2.rectangle(out, (int(x1), int(y1)), (int(x2), int(y2)), LAV, t, cv2.LINE_AA)
     fs = w / 1600
@@ -303,7 +331,7 @@ def save_annotated(img, boxes, zones, path, width=1280):
         pts = np.array([[int(x * w), int(y * h)] for x, y in z["polygon"]], np.int32)
         if z["polygon"] != FULL:
             cv2.polylines(out, [pts], True, (255, 255, 255), max(1, t - 1), cv2.LINE_AA)
-        label = f'{z["name"]}: {z["cars"]}/{z["capacity"]}' + (" (est.)" if z["method"] == "cover" else "")
+        label = f'{z["name"]}: {z["cars"]}/{z["capacity"]}' + (" (est.)" if z["method"] in ("cover", "edges") else "")
         (tw, th), _ = cv2.getTextSize(label, cv2.FONT_HERSHEY_SIMPLEX, fs, max(1, t - 1))
         x, y = int(pts[:, 0].min()) + 8, int(pts[:, 1].min()) + th + 10  # inside the zone, top-left
         x, y = min(max(4, x), w - tw - 10), max(th + 10, y)

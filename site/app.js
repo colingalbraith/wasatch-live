@@ -393,8 +393,8 @@ function lotCams() {
       <div class="lot-view v-count">${counted}</div><div class="lot-view v-live">${ytTile(r, v, `${r.name}, ${v.label}`)}</div>
       <div class="lotcam-info">${logoChip(r)}<div><h3>${esc(r.name)} <span>${esc(v.label)}</span></h3>
         <p>${status}${status ? ". " : ""}${esc(p.rule || "")}${p.book ? `. <a href="${esc(p.book)}" target="_blank" rel="noopener">Book parking</a>` : ""}</p>
-        ${lot && lot.zones && lot.zones.length > 1 ? `<p class="zones">${lot.zones.map((z) => `${esc(z.name)} <b>${z.method === "cover" ? "~" : ""}${z.cars}/${z.capacity}</b>`).join(" · ")}</p>` : ""}
-        ${frame ? `<p class="credit">Frame from ${esc(r.name)}'s <a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">live stream</a>; cars boxed by our detector every 10 min; packed back rows (~) are estimated from snow coverage.</p>` : ""}</div></div></article>`;
+        ${lot && lot.zones && lot.zones.length > 1 ? `<p class="zones">${lot.zones.map((z) => `${esc(z.name)} <b>${z.method === "cover" || z.method === "edges" ? "~" : ""}${z.cars}/${z.capacity}</b>`).join(" · ")}</p>` : ""}
+        ${frame ? `<p class="credit">Frame from ${esc(r.name)}'s <a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">live stream</a>; cars boxed by our detector every 10 min; packed back rows (~) are estimated from how much of the snow is covered.</p>` : ""}</div></div></article>`;
   }).join(""));
 }
 $("lotcams").addEventListener("click", (e) => {
