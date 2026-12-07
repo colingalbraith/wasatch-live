@@ -90,6 +90,7 @@ function setArea(a, resortId) {
 let belowReady = false;
 function focusResort(id) {
   const r = data.resorts.find((x) => x.id === id);
+  try { const p = JSON.parse(localStorage.getItem("wl-pick") || "null"); if (p && p.day === today()) localStorage.setItem("wl-pick", JSON.stringify({ day: p.day, id: r ? id : "" })); } catch {}
   if (!r) { focusId = null; return setArea("All"); }
   focusId = id;
   setArea(r.area, id);
@@ -434,7 +435,7 @@ function webcams() {
       <div class="cam-grid sm">${r.youtube.map((v) => yt(r, v)).join("")}${(r.cams || []).slice(0, 2).map((u) => img(u, r.name, camsPage(r))).join("")}</div>
     </section>`).join("");
   const logos = others.length ? `<div class="cam-logos"><h4>Webcams on the resort's own site</h4><div class="logo-row">${others.map((r) =>
-      `<a class="cam-logo" href="${esc(camsPage(r))}" target="_blank" rel="noopener" title="${esc(r.name)} webcams">${logo(r)}<span><b>${esc(r.name)}</b><small>${dot(r)}${esc(r.area)}</small></span></a>`).join("")}</div></div>` : "";
+      `<a class="cam-logo" href="${esc(camsPage(r))}" target="_blank" rel="noopener" title="${esc(r.name)} webcams">${logo(r)}<span><b>${esc(r.name.replace(/^Park City Mountain$/, "Park City").replace(/^Powder Mountain$/, "Powder Mtn"))}</b><small>${dot(r)}${esc(r.area)}</small></span></a>`).join("")}</div></div>` : "";
   // UDOT road cams, one row per drive (Alta + Snowbird share SR-210, etc.), with that road's status
   const drives = {}, bust = Math.floor(Date.now() / 300000);
   scoped().forEach((r) => {
@@ -498,11 +499,43 @@ function render() {
   $("sample-banner").hidden = !data.is_sample;
   $("updated").textContent = data.updated_at ? ago(data.updated_at) : "";
   if (!belowReady && fromHash()) { /* opened from a shared #resort link */ }
+  else if (!belowReady && askPick()) { /* today's pick restored, or the picker is open */ }
   else if (!picked) setArea(narrow() ? ([...data.resorts].sort((a, b) => urgency(b) - urgency(a))[0].area) : "All"); else renderStage();
   rail(); lotsStrip();
   belowReady = true;
   renderBelow();
 }
+
+/* ---------- "where are you skiing today?" (once a day; the answer is remembered until tomorrow) ---------- */
+const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Denver" });
+function askPick() {
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem("wl-pick") || "null"); } catch {}
+  if (saved && saved.day === today()) {
+    if (saved.id && data.resorts.some((r) => r.id === saved.id)) { focusResort(saved.id); return true; }
+    return false;
+  }
+  const dlg = $("picker");
+  if (!dlg.showModal) return false;
+  $("pick-grid").innerHTML = [...data.resorts].sort((a, b) => areas().indexOf(a.area) - areas().indexOf(b.area)).map((r) => {
+    const v = r.verdict || {};
+    return `<button class="pick" data-pick="${esc(r.id)}">${logoChip(r)}<span><b>${esc(r.name.replace(/^Park City Mountain$/, "Park City").replace(/^Powder Mountain$/, "Powder Mtn"))}</b><small class="${esc(v.tone || "")}">${esc(v.label || r.area)}</small></span></button>`;
+  }).join("");
+  dlg.showModal(); dlg.focus();
+  focusId = null; setArea("All");
+  return true;
+}
+$("picker").addEventListener("click", (e) => {
+  const dlg = $("picker"), b = e.target.closest("[data-pick]");
+  if (!b && e.target !== dlg) return;              // clicks inside the card that aren't a choice
+  const id = b ? b.dataset.pick : "";
+  try { localStorage.setItem("wl-pick", JSON.stringify({ day: today(), id })); } catch {}
+  dlg.close();
+  if (id) { focusResort(id); scrollTo({ top: 0 }); }
+});
+$("picker").addEventListener("cancel", () => {
+  try { localStorage.setItem("wl-pick", JSON.stringify({ day: today(), id: "" })); } catch {}
+});
 
 function setupSupport() {
   if (C.name) $("site-name").textContent = C.name;
