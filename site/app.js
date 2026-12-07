@@ -65,8 +65,12 @@ const shortTag = (r) => {
 /* ---------- top nav ---------- */
 function nav() {
   const list = ["All", ...areas()];
-  $("areas").innerHTML = list.map((a, i) => `<button aria-pressed="${a === area}" data-a="${esc(a)}">${i ? `<i style="background:${AREA_DOTS[(i - 1) % 5]}"></i>` : `<i style="background:#fff"></i>`}${esc(a === "All" ? "All canyons" : a)}</button>`).join("");
+  $("areas").innerHTML = list.map((a, i) => `<button aria-pressed="${a === area}" data-a="${esc(a)}">${i ? `<i style="background:${AREA_DOTS[(i - 1) % 5]}"></i>` : `<i style="background:#fff"></i>`}${esc(areaLabel(a))}</button>`).join("");
+  const on = $("areas").querySelector('[aria-pressed="true"]');
+  if (on && narrow()) $("areas").scrollLeft = on.offsetLeft - ($("areas").clientWidth - on.offsetWidth) / 2;
 }
+const areaLabel = (a) => a === "All" ? (narrow() ? "All" : "All canyons")
+  : narrow() ? a.replace(/^Little Cottonwood$/, "LCC").replace(/^Big Cottonwood$/, "BCC") : a;
 $("areas").addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
   focusId = null;
