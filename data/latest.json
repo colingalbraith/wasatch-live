@@ -1,0 +1,2958 @@
+{
+  "updated_at": "2026-12-12T03:22:26+00:00",
+  "is_sample": false,
+  "resorts": [
+    {
+      "id": "alta",
+      "name": "Alta",
+      "area": "Little Cottonwood",
+      "road": "SR-210",
+      "lat": 40.5884,
+      "lon": -111.6386,
+      "parking": {
+        "rule": "Reservation Fri-Sun + holidays, 8am-1pm",
+        "book": "https://altaparking.com",
+        "price": "$25 ($10 w/ online lift ticket), passholders free"
+      },
+      "pages": {
+        "status": "https://www.alta.com/lift-terrain-status",
+        "webcams": "https://www.alta.com/weather#mountain-cams",
+        "weather": "https://www.alta.com/weather",
+        "parking": "https://www.alta.com/parking-and-road"
+      },
+      "youtube": null,
+      "youtube_channel": null,
+      "logo": "logos/alta.png",
+      "weather": {
+        "short": "Light Snow Likely",
+        "period": "Tonight",
+        "temp_f": 10,
+        "wind": "6 mph W",
+        "periods": [
+          {
+            "name": "Tonight",
+            "short": "Light Snow Likely",
+            "temp_f": 10
+          },
+          {
+            "name": "Saturday",
+            "short": "Light Snow",
+            "temp_f": 12
+          },
+          {
+            "name": "Saturday Night",
+            "short": "Chance Light Snow then Partly Cloudy",
+            "temp_f": 2
+          },
+          {
+            "name": "Sunday",
+            "short": "Mostly Sunny then Chance Light Snow",
+            "temp_f": 14
+          }
+        ],
+        "next_24h_in": 4.5,
+        "next_72h_in": 5.9,
+        "snow_timeline": [
+          {
+            "start": "2026-12-12T00:00:00+00:00",
+            "in": 0.9
+          },
+          {
+            "start": "2026-12-12T06:00:00+00:00",
+            "in": 0.8
+          },
+          {
+            "start": "2026-12-12T12:00:00+00:00",
+            "in": 1.3
+          },
+          {
+            "start": "2026-12-12T18:00:00+00:00",
+            "in": 1.7
+          },
+          {
+            "start": "2026-12-13T00:00:00+00:00",
+            "in": 0.6
+          },
+          {
+            "start": "2026-12-13T06:00:00+00:00",
+            "in": 0.0
+          },
+          {
+            "start": "2026-12-13T12:00:00+00:00",
+            "in": 0.0
+          },
+          {
+            "start": "2026-12-13T18:00:00+00:00",
+            "in": 0.0
+          },
+          {
+            "start": "2026-12-14T00:00:00+00:00",
+            "in": 0.4
+          },
+          {
+            "start": "2026-12-14T06:00:00+00:00",
+            "in": 0.2
+          },
+          {
+            "start": "2026-12-14T12:00:00+00:00",
+            "in": 0.2
+          },
+          {
+            "start": "2026-12-14T18:00:00+00:00",
+            "in": 0.3
+          }
+        ]
+      },
+      "snowpack": {
+        "station": "Atwater",
+        "distance_km": 0.3,
+        "elevation_ft": 8750.0,
+        "depth_in": 31,
+        "as_of": "2026-12-11 18:00",
+        "change_24h_in": 2,
+        "swe_in": 7.2,
+        "depth_30d": [
+          {
+            "date": "2026-11-11",
+            "in": 3
+          },
+          {
+            "date": "2026-11-12",
+            "in": 2
+          },
+          {
+            "date": "2026-11-13",
+            "in": 2
+          },
+          {
+            "date": "2026-11-14",
+            "in": 7
+          },
+          {
+            "date": "2026-11-15",
+            "in": 5
+          },
+          {
+            "date": "2026-11-16",
+            "in": 5
+          },
+          {
+            "date": "2026-11-17",
+            "in": 18
+          },
+          {
+            "date": "2026-11-18",
+            "in": 17
+          },
+          {
+            "date": "2026-11-19",
+            "in": 21
+          },
+          {
+            "date": "2026-11-20",
+            "in": 25
+          },
+          {
+            "date": "2026-11-21",
+            "in": 26
+          },
+          {
+            "date": "2026-11-22",
+            "in": 24
+          },
+          {
+            "date": "2026-11-23",
+            "in": 23
+          },
+          {
+            "date": "2026-11-24",
+            "in": 22
+          },
+          {
+            "date": "2026-11-25",
+            "in": 21
+          },
+          {
+            "date": "2026-11-26",
+            "in": 20
+          },
+          {
+            "date": "2026-11-27",
+            "in": 19
+          },
+          {
+            "date": "2026-11-28",
+            "in": 21
+          },
+          {
+            "date": "2026-11-29",
+            "in": 21
+          },
+          {
+            "date": "2026-11-30",
+            "in": 21
+          },
+          {
+            "date": "2026-12-01",
+            "in": 21
+          },
+          {
+            "date": "2026-12-02",
+            "in": 21
+          },
+          {
+            "date": "2026-12-03",
+            "in": 20
+          },
+          {
+            "date": "2026-12-04",
+            "in": 31
+          },
+          {
+            "date": "2026-12-05",
+            "in": 38
+          },
+          {
+            "date": "2026-12-06",
+            "in": 35
+          },
+          {
+            "date": "2026-12-07",
+            "in": 32
+          },
+          {
+            "date": "2026-12-08",
+            "in": 31
+          },
+          {
+            "date": "2026-12-09",
+            "in": 30
+          },
+          {
+            "date": "2026-12-10",
+            "in": 28
+          }
+        ]
+      },
+      "road_status": {
+        "segment": "SR-210 Upper Little Cottonwood Canyon",
+        "road": "snow covered",
+        "weather": "snow",
+        "restriction": "Traction devices required for all vehicles",
+        "severity": 2,
+        "updated": 1797016707
+      },
+      "facts": {
+        "new_snow_24h_in": 4,
+        "base_in": 49
+      },
+      "cams": [
+        "https://app.prismcam.com/public/helpers/realtime_preview.php?c=65&s=720",
+        "https://alta-webcams.sfo3.cdn.digitaloceanspaces.com/Collins_Snow_Stake.jpg",
+        "https://alta-webcams.sfo3.cdn.digitaloceanspaces.com/Superior.jpg",
+        "https://alta-webcams.sfo3.cdn.digitaloceanspaces.com/Highrustler.jpg",
+        "https://alta-webcams.sfo3.cdn.digitaloceanspaces.com/sugar_peak.jpg",
+        "https://alta-webcams.sfo3.cdn.digitaloceanspaces.com/Greeley.jpg"
+      ],
+      "road_cams": [
+        {
+          "label": "Little Cottonwood Rd / SR-210 WB @ Alta / MP 12.16, ALT",
+          "image": "https://www.udottraffic.utah.gov/map/Cctv/178136",
+          "source": "UDOT",
+          "km": 0.5
+        },
+        {
+          "label": "Little Cottonwood Rd / SR-210 EB @ Alta Bypass / MP 10.95, SL",
+          "image": "https://www.udottraffic.utah.gov/map/Cctv/178421",
+          "source": "UDOT",
+          "km": 1.4
+        },
+        {
+          "label": "Little Cottonwood Rd / SR-210 WB @ Upper White Pine / MP 9.7, SL",
+          "image": "https://www.udottraffic.utah.gov/map/Cctv/178864",
+          "source": "UDOT",
+          "km": 3.2
+        },
+        {
+          "label": "Little Cottonwood Rd / SR-210 EB @ White Pine Parking / MP 9.2, SL",
+          "image": "https://www.udottraffic.utah.gov/map/Cctv/179630",
+          "source": "UDOT",
+          "km": 3.9
+        }
+      ],
+      "lots": [],
+      "verdict": {
+        "label": "Good to go",
+        "tone": "ok",
+        "why": "traction law on"
+      }
+    },
+    {
+      "id": "snowbird",
+      "name": "Snowbird",
+      "area": "Little Cottonwood",
+      "road": "SR-210",
+      "lat": 40.583,
+      "lon": -111.6556,
+      "parking": {
+        "rule": "Paid; reservation optional",
+        "book": "https://snowbird.wasatchparking.com",
+        "price": "from $30/vehicle"
+      },
+      "pages": {
+        "status": "https://www.snowbird.com/the-mountain/mountain-report/",
+        "webcams": "https://www.snowbird.com/the-mountain/webcams/view-all-webcams/",
+        "parking": "https://www.snowbird.com/parking/"
+      },
+      "youtube": null,
+      "youtube_channel": null,
+      "logo": "logos/snowbird.png",
+      "weather": {
+        "short": "Chance Light Snow",
+        "period": "Tonight",
+        "temp_f": 12,
+        "wind": "6 to 10 mph WNW",
+        "periods": [
+          {
+            "name": "Tonight",
+            "short": "Chance Light Snow",
+            "temp_f": 12
+          },
+          {
+            "name": "Saturday",
+            "short": "Light Snow",
+            "temp_f": 16
+          },
+          {
+            "name": "Saturday Night",
+            "short": "Chance Light Snow then Partly Cloudy",
+            "temp_f": 4
+          },
+          {
+            "name": "Sunday",
+            "short": "Mostly Sunny then Chance Light Snow",
+            "temp_f": 17
+          }
+        ],
+        "next_24h_in": 4.7,
+        "next_72h_in": 6.1,
+        "snow_timeline": [
+          {
+            "start": "2026-12-12T00:00:00+00:00",
+            "in": 0.9
+          },
+          {
+            "start": "2026-12-12T06:00:00+00:00",
+            "in": 0.8
+          },
+          {
+            "start": "2026-12-12T12:00:00+00:00",
+            "in": 1.3
+          },
+          {
+            "start": "2026-12-12T18:00:00+00:00",
+            "in": 1.8
+          },
+          {
+            "start": "2026-12-13T00:00:00+00:00",
+            "in": 0.7
+          },
+          {
+            "start": "2026-12-13T06:00:00+00:00",
+            "in": 0.0
+          },
+          {
+            "start": "2026-12-13T12:00:00+00:00",
+            "in": 0.0
+          },
+          {
+            "start": "2026-12-13T18:00:00+00:00",
+            "in": 0.0
+          },
+          {
+            "start": "2026-12-14T00:00:00+00:00",
+            "in": 0.4
+          },
+          {
+            "start": "2026-12-14T06:00:00+00:00",
+            "in": 0.2
+          },
+          {
+            "start": "2026-12-14T12:00:00+00:00",
+            "in": 0.2
+          },
+          {
+            "start": "2026-12-14T18:00:00+00:00",
+            "in": 0.3
+          }
+        ]
+      },
+      "snowpack": {
+        "station": "Snowbird",
+        "distance_km": 1.6,
+        "elevation_ft": 9170.0,
+        "depth_in": 28,
+        "as_of": "2026-12-11 18:00",
+        "change_24h_in": -3,
+        "swe_in": 7.8,
+        "depth_30d": [
+          {
+            "date": "2026-11-11",
+            "in": 6
+          },
+          {
+            "date": "2026-11-12",
+            "in": 6
+          },
+          {
+            "date": "2026-11-13",
+            "in": 6
+          },
+          {
+            "date": "2026-11-14",
+            "in": 12
+          },
+          {
+            "date": "2026-11-15",
+            "in": 10
+          },
+          {
+            "date": "2026-11-16",
+            "in": 8
+          },
+          {
+            "date": "2026-11-17",
+            "in": 25
+          },
+          {
+            "date": "2026-11-18",
+            "in": 18
+          },
+          {
+            "date": "2026-11-19",
+            "in": 23
+          },
+          {
+            "date": "2026-11-20",
+            "in": 27
+          },
+          {
+            "date": "2026-11-21",
+            "in": 29
+          },
+          {
+            "date": "2026-11-22",
+            "in": 25
+          },
+          {
+            "date": "2026-11-23",
+            "in": 25
+          },
+          {
+            "date": "2026-11-24",
+            "in": 25
+          },
+          {
+            "date": "2026-11-25",
+            "in": 24
+          },
+          {
+            "date": "2026-11-26",
+            "in": 22
+          },
+          {
+            "date": "2026-11-27",
+            "in": 22
+          },
+          {
+            "date": "2026-11-28",
+            "in": 24
+          },
+          {
+            "date": "2026-11-29",
+            "in": 24
+          },
+          {
+            "date": "2026-11-30",
+            "in": 24
+          },
+          {
+            "date": "2026-12-01",
+            "in": 22
+          },
+          {
+            "date": "2026-12-02",
+            "in": 22
+          },
+          {
+            "date": "2026-12-03",
+            "in": 22
+          },
+          {
+            "date": "2026-12-04",
+            "in": 33
+          },
+          {
+            "date": "2026-12-05",
+            "in": 42
+          },
+          {
+            "date": "2026-12-06",
+            "in": 36
+          },
+          {
+            "date": "2026-12-07",
+            "in": 34
+          },
+          {
+            "date": "2026-12-08",
+            "in": 32
+          },
+          {
+            "date": "2026-12-09",
+            "in": 31
+          },
+          {
+            "date": "2026-12-10",
+            "in": 26
+          }
+        ]
+      },
+      "road_status": {
+        "segment": "SR-210 Upper Little Cottonwood Canyon",
+        "road": "snow covered",
+        "weather": "snow",
+        "restriction": "Traction devices required for all vehicles",
+        "severity": 2,
+        "updated": 1797016707
+      },
+      "facts": {
+        "new_snow_24h_in": 3,
+        "base_in": 49
+      },
+      "cams": [
+        "data:image/jpg;base64,/9j/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAUABQDASIAAhEBAxEB/8QAGQABAQADAQAAAAAAAAAAAAAAAAYDBAUH/8QAJxAAAgEDAgUEAwAAAAAAAAAAAQMCAAQRBRMGISIxQRIUYXFRgbH/xAAWAQEBAQAAAAAAAAAAAAAAAAACAQP/xAAWEQEBAQAAAAAAAAAAAAAAAAAAARH/2gAMAwEAAhEDEQA/APd9ixeya90SasFZXKQyT4JHnGeRqOGlQalkr+31dUVtKgyMTAwAA6ox7mHzWzxvfr0C0YU2/urqaTsbsAQTkdOe48n9VBx4442a61jaaQlSZkicmLIMsZwRkgnHflWkoKjUdBhvg6fqrzbmIMQWYI++k5+/mlYrjibiRe17vS7dTJQyMwkPUMkZ5yH4NKeokdRu7i5upue9k5gCAMpE8jGea6Iu7ialz32ApXGMMHsCvB/ppSs4VLlrNQXbPumSmzaEc58AmlKUdq4//9k=",
+        "https://b15.hdrelay.com/camera/544432bd-3910-4888-aa9f-14b6f51a7eb5/snapshot",
+        "https://www.snowbird.com/_bluedrop/images/sites/default/files/2025-10/2025_0405_065000_webcams_mobile-hero_500x700.jpg?u=aHR0cHM6Ly9jbXMuc25vd2JpcmQuY29tL3NpdGVzL2RlZmF1bHQvZmlsZXMvMjAyNS0xMC8yMDI1XzA0MDVfMDY1MDAwX3dlYmNhbXNfbW9iaWxlLWhlcm9fNTAweDcwMC5qcGc%3D&d=03ec6099dfe430b08db2e6c48b729e19&q=75&w=500&h=700",
+        "https://www.snowbird.com/_bluedrop/images/sites/default/files/2025-10/2025_0405_065000_webcams_hero_1920x700.jpg?u=aHR0cHM6Ly9jbXMuc25vd2JpcmQuY29tL3NpdGVzL2RlZmF1bHQvZmlsZXMvMjAyNS0xMC8yMDI1XzA0MDVfMDY1MDAwX3dlYmNhbXNfaGVyb18xOTIweDcwMC5qcGc%3D&d=bc31970db49fc67c4dc4683b9927700a&q=75&w=1920&h=700",
+        "https://backend.roundshot.com/cams/44cfff4ff2a218a1178dbb105d95846a/medium",
+        "https://backend.roundshot.com/cams/48fc223c0ed88474ecc2f884bf39de63/medium"
+      ],
+      "road_cams": [
+        {
+          "label": "Little Cottonwood Rd / SR-210 EB @ Alta Bypass / MP 10.95, SL",
+          "image": "https://www.udottraffic.utah.gov/map/Cctv/178421",
+          "source": "UDOT",
+          "km": 0.3
+        },
+        {
+          "label": "Little Cottonwood Rd / SR-210 WB @ Upper White Pine / MP 9.7, SL",
+          "image": "https://www.udottraffic.utah.gov/map/Cctv/178864",
+          "source": "UDOT",
+          "km": 1.7
+        },
+        {
+          "label": "Little Cottonwood Rd / SR-210 WB @ Alta / MP 12.16, ALT",
+          "image": "https://www.udottraffic.utah.gov/map/Cctv/178136",
+          "source": "UDOT",
+          "km": 2.0
+        },
+        {
+          "label": "Little Cottonwood Rd / SR-210 EB @ White Pine Parking / MP 9.2, SL",
+          "image": "https://www.udottraffic.utah.gov/map/Cctv/179630",
+          "source": "UDOT",
+          "km": 2.4
+        }
+      ],
+      "lots": [],
+      "verdict": {
+        "label": "Good to go",
+        "tone": "ok",
+        "why": "traction law on"
+      }
+    },
+    {
+      "id": "brighton",
+      "name": "Brighton",
+      "area": "Big Cottonwood",
+      "road": "SR-190",
+      "lat": 40.598,
+      "lon": -111.5832,
+      "parking": {
+        "rule": "Reservation Fri-Sun + holidays",
+        "book": "https://brightonresort.com/parking",
+        "price": "$25 (1-3 people), $10 (4+), passholders free"
+      },
+      "pages": {
+        "status": "https://brightonresort.com/conditions",
+        "webcams": "https://brightonresort.com/conditions",
+        "parking": "https://brightonresort.com/parking"
+      },
+      "youtube": [
+        {
+          "id": "4a-3iEM7bHk",
+          "label": "Parking Lot",
+          "lot": true
+        },
+        {
+          "id": "uZ24vqOWEkQ",
+          "label": "Molly Green's View"
+        },
+        {
+          "id": "N-d3MuOagLg",
+          "label": "Milly Express"
+        },
+        {
+          "id": "vMwQRjlfqtA",
+          "label": "Explorer Lift"
+        },
+        {
+          "id": "Y4jUF38n3gM",
+          "label": "Majestic Uphill"
+        },
+        {
+          "id": "Zv8HYwaXjBg",
+          "label": "Top of Crest Lift"
+        }
+      ],
+      "youtube_channel": "https://www.youtube.com/@brightonresort9647/streams",
+      "logo": "logos/brighton.png",
+      "weather": {
+        "short": "Light Snow Likely",
+        "period": "Tonight",
+        "temp_f": 11,
+        "wind": "7 to 12 mph WNW",
+        "periods": [
+          {
+            "name": "Tonight",
+            "short": "Light Snow Likely",
+            "temp_f": 11
+          },
+          {
+            "name": "Saturday",
+            "short": "Light Snow",
+            "temp_f": 12
+          },
+          {
+            "name": "Saturday Night",
+            "short": "Chance Light Snow then Partly Cloudy",
+            "temp_f": 2
+          },
+          {
+            "name": "Sunday",
+            "short": "Mostly Sunny then Chance Light Snow",
+            "temp_f": 13
+          }
+        ],
+        "next_24h_in": 3.8,
+        "next_72h_in": 5.1,
+        "snow_timeline": [
+          {
+            "start": "2026-12-12T00:00:00+00:00",
+            "in": 0.8
+          },
+          {
+            "start": "2026-12-12T06:00:00+00:00",
+            "in": 0.8
+          },
+          {
+            "start": "2026-12-12T12:00:00+00:00",
+            "in": 1.0
+          },
+          {
+            "start": "2026-12-12T18:00:00+00:00",
+            "in": 1.4
+          },
+          {
+            "start": "2026-12-13T00:00:00+00:00",
+            "in": 0.5
+          },
+          {
+            "start": "2026-12-13T06:00:00+00:00",
+            "in": 0.0
+          },
+          {
+            "start": "2026-12-13T12:00:00+00:00",
+            "in": 0.0
+          },
+          {
+            "start": "2026-12-13T18:00:00+00:00",
+            "in": 0.0
+          },
+          {
+            "start": "2026-12-14T00:00:00+00:00",
+            "in": 0.4
+          },
+          {
+            "start": "2026-12-14T06:00:00+00:00",
+            "in": 0.2
+          },
+          {
+            "start": "2026-12-14T12:00:00+00:00",
+            "in": 0.2
+          },
+          {
+            "start": "2026-12-14T18:00:00+00:00",
+            "in": 0.2
+          }
+        ]
+      },
+      "snowpack": {
+        "station": "Brighton",
+        "distance_km": 0.2,
+        "elevation_ft": 8790.0,
+        "depth_in": 23,
+        "as_of": "2026-12-11 19:00",
+        "change_24h_in": 2,
+        "swe_in": 5.4,
+        "depth_30d": [
+          {
+            "date": "2026-11-11",
+            "in": 0
+          },
+          {
+            "date": "2026-11-12",
+            "in": 0
+          },
+          {
+            "date": "2026-11-13",
+            "in": 0
+          },
+          {
+            "date": "2026-11-14",
+            "in": 3
+          },
+          {
+            "date": "2026-11-15",
+            "in": 2
+          },
+          {
+            "date": "2026-11-16",
+            "in": 1
+          },
+          {
+            "date": "2026-11-17",
+            "in": 14
+          },
+          {
+            "date": "2026-11-18",
+            "in": 11
+          },
+          {
+            "date": "2026-11-19",
+            "in": 16
+          },
+          {
+            "date": "2026-11-20",
+            "in": 20
+          },
+          {
+            "date": "2026-11-21",
+            "in": 18
+          },
+          {
+            "date": "2026-11-22",
+            "in": 16
+          },
+          {
+            "date": "2026-11-23",
+            "in": 15
+          },
+          {
+            "date": "2026-11-24",
+            "in": 14
+          },
+          {
+            "date": "2026-11-25",
+            "in": 13
+          },
+          {
+            "date": "2026-11-26",
+            "in": 13
+          },
+          {
+            "date": "2026-11-27",
+            "in": 11
+          },
+          {
+            "date": "2026-11-28",
+            "in": 15
+          },
+          {
+            "date": "2026-11-29",
+            "in": 14
+          },
+          {
+            "date": "2026-11-30",
+            "in": 14
+          },
+          {
+            "date": "2026-12-01",
+            "in": 15
+          },
+          {
+            "date": "2026-12-02",
+            "in": 15
+          },
+          {
+            "date": "2026-12-03",
+            "in": 15
+          },
+          {
+            "date": "2026-12-04",
+            "in": 25
+          },
+          {
+            "date": "2026-12-05",
+            "in": 27
+          },
+          {
+            "date": "2026-12-06",
+            "in": 25
+          },
+          {
+            "date": "2026-12-07",
+            "in": 23
+          },
+          {
+            "date": "2026-12-08",
+            "in": 22
+          },
+          {
+            "date": "2026-12-09",
+            "in": 22
+          },
+          {
+            "date": "2026-12-10",
+            "in": 21
+          }
+        ]
+      },
+      "road_status": {
+        "segment": "SR-190 Spruces and above",
+        "road": "snow covered",
+        "weather": "snow",
+        "restriction": "Traction devices required for all vehicles",
+        "severity": 2,
+        "updated": 1797016707
+      },
+      "facts": {
+        "lifts_open": 6,
+        "lifts_total": 8,
+        "runs_open": 52,
+        "runs_total": 76,
+        "new_snow_24h_in": 0,
+        "base_in": 41
+      },
+      "cams": [],
+      "road_cams": [
+        {
+          "label": "Big Cottonwood Canyon Rd / SR-190 @ Brighton / MP 16.07, BTN",
+          "image": "https://www.udottraffic.utah.gov/map/Cctv/177322",
+          "source": "UDOT",
+          "km": 0.6
+        },
+        {
+          "label": "Big Cottonwood Canyon Rd / SR-190 @ Solitude / MP 14.53, SL",
+          "image": "https://www.udottraffic.utah.gov/map/Cctv/179390",
+          "source": "UDOT",
+          "km": 2.7
+        },
+        {
+          "label": "Big Cottonwood Canyon Rd / SR-190 @ Silver Fork / MP 12.54, SL",
+          "image": "https://www.udottraffic.utah.gov/map/Cctv/179316",
+          "source": "UDOT",
+          "km": 5.4
+        },
+        {
+          "label": "Big Cottonwood Canyon Rd / SR-190 @ Cardiff Fork / MP 10.74, SL",
+          "image": "https://www.udottraffic.utah.gov/map/Cctv/177824",
+          "source": "UDOT",
+          "km": 8.1
+        }
+      ],
+      "lots": [
+        {
+          "lot": "Main lot",
+          "image": null,
+          "youtube": "4a-3iEM7bHk",
+          "error": "ERROR: [youtube] 4a-3iEM7bHk: Sign in to confirm you\u2019re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-d"
+        }
+      ],
+      "verdict": {
+        "label": "Good to go",
+        "tone": "ok",
+        "why": "traction law on"
+      }
+    },
+    {
+      "id": "solitude",
+      "name": "Solitude",
+      "area": "Big Cottonwood",
+      "road": "SR-190",
+      "lat": 40.6199,
+      "lon": -111.5919,
+      "parking": {
+        "rule": "Free reservation, weekend + holiday mornings before 11am",
+        "book": "https://www.solitudemountain.com/plan-your-trip/getting-here/parking",
+        "price": "free"
+      },
+      "pages": {
+        "status": "https://www.solitudemountain.com/mountain-and-village/conditions-and-maps",
+        "webcams": "https://www.solitudemountain.com/mountain-and-village/webcams",
+        "parking": "https://www.solitudemountain.com/plan-your-trip/getting-here/parking"
+      },
+      "youtube": [
+        {
+          "id": "k5Lg7GsnMRs",
+          "label": "Moonbeam Parking Lot",
+          "lot": true
+        },
+        {
+          "id": "lkEM6EC8NVA",
+          "label": "Snow Stake"
+        },
+        {
+          "id": "ta-4QZbfMXc",
+          "label": "Honeycomb Canyon"
+        },
+        {
+          "id": "NSiItCGabfo",
+          "label": "Moonbeam Lift Line"
+        },
+        {
+          "id": "l2X9DlRzX54",
+          "label": "Apex Express & Sunrise Lift Lines"
+        },
+        {
+          "id": "oWaG8txpW1c",
+          "label": "Eagle Express Lift Line"
+        },
+        {
+          "id": "xNER0JHrqLg",
+          "label": "Powderhorn"
+        },
+        {
+          "id": "yeoBog_kSzc",
+          "label": "Powderhorn II Lift Line"
+        },
+        {
+          "id": "Yx3QmuKfwjY",
+          "label": "Link Lift Line"
+        },
+        {
+          "id": "Lnznapxh2xM",
+          "label": "Sunshine Bowl"
+        }
+      ],
+      "youtube_channel": "https://www.youtube.com/@SolitudeMountain/streams",
+      "logo": "logos/solitude.png",
+      "weather": {
+        "short": "Light Snow Likely",
+        "period": "Tonight",
+        "temp_f": 12,
+        "wind": "7 to 14 mph WNW",
+        "periods": [
+          {
+            "name": "Tonight",
+            "short": "Light Snow Likely",
+            "temp_f": 12
+          },
+          {
+            "name": "Saturday",
+            "short": "Light Snow",
+            "temp_f": 14
+          },
+          {
+            "name": "Saturday Night",
+            "short": "Chance Light Snow then Partly Cloudy",
+            "temp_f": 3
+          },
+          {
+            "name": "Sunday",
+            "short": "Mostly Sunny then Chance Light Snow",
+            "temp_f": 16
+          }
+        ],
+        "next_24h_in": 3.8,
+        "next_72h_in": 4.8,
+        "snow_timeline": [
+          {
+            "start": "2026-12-12T00:00:00+00:00",
+            "in": 0.7
+          },
+          {
+            "start": "2026-12-12T06:00:00+00:00",
+            "in": 0.8
+          },
+          {
+            "start": "2026-12-12T12:00:00+00:00",
+            "in": 1.2
+          },
+          {
+            "start": "2026-12-12T18:00:00+00:00",
+            "in": 1.3
+          },
+          {
+            "start": "2026-12-13T00:00:00+00:00",
+            "in": 0.4
+          },
+          {
+            "start": "2026-12-13T06:00:00+00:00",
+            "in": 0.0
+          },
+          {
+            "start": "2026-12-13T12:00:00+00:00",
+            "in": 0.0
+          },
+          {
+            "start": "2026-12-13T18:00:00+00:00",
+            "in": 0.0
+          },
+          {
+            "start": "2026-12-14T00:00:00+00:00",
+            "in": 0.2
+          },
+          {
+            "start": "2026-12-14T06:00:00+00:00",
+            "in": 0.2
+          },
+          {
+            "start": "2026-12-14T12:00:00+00:00",
+            "in": 0.2
+          },
+          {
+            "start": "2026-12-14T18:00:00+00:00",
+            "in": 0.2
+          }
+        ]
+      },
+      "snowpack": {
+        "station": "Brighton",
+        "distance_km": 2.4,
+        "elevation_ft": 8790.0,
+        "depth_in": 23,
+        "as_of": "2026-12-11 19:00",
+        "change_24h_in": 2,
+        "swe_in": 5.4,
+        "depth_30d": [
+          {
+            "date": "2026-11-11",
+            "in": 0
+          },
+          {
+            "date": "2026-11-12",
+            "in": 0
+          },
+          {
+            "date": "2026-11-13",
+            "in": 0
+          },
+          {
+            "date": "2026-11-14",
+            "in": 3
+          },
+          {
+            "date": "2026-11-15",
+            "in": 2
+          },
+          {
+            "date": "2026-11-16",
+            "in": 1
+          },
+          {
+            "date": "2026-11-17",
+            "in": 14
+          },
+          {
+            "date": "2026-11-18",
+            "in": 11
+          },
+          {
+            "date": "2026-11-19",
+            "in": 16
+          },
+          {
+            "date": "2026-11-20",
+            "in": 20
+          },
+          {
+            "date": "2026-11-21",
+            "in": 18
+          },
+          {
+            "date": "2026-11-22",
+            "in": 16
+          },
+          {
+            "date": "2026-11-23",
+            "in": 15
+          },
+          {
+            "date": "2026-11-24",
+            "in": 14
+          },
+          {
+            "date": "2026-11-25",
+            "in": 13
+          },
+          {
+            "date": "2026-11-26",
+            "in": 13
+          },
+          {
+            "date": "2026-11-27",
+            "in": 11
+          },
+          {
+            "date": "2026-11-28",
+            "in": 15
+          },
+          {
+            "date": "2026-11-29",
+            "in": 14
+          },
+          {
+            "date": "2026-11-30",
+            "in": 14
+          },
+          {
+            "date": "2026-12-01",
+            "in": 15
+          },
+          {
+            "date": "2026-12-02",
+            "in": 15
+          },
+          {
+            "date": "2026-12-03",
+            "in": 15
+          },
+          {
+            "date": "2026-12-04",
+            "in": 25
+          },
+          {
+            "date": "2026-12-05",
+            "in": 27
+          },
+          {
+            "date": "2026-12-06",
+            "in": 25
+          },
+          {
+            "date": "2026-12-07",
+            "in": 23
+          },
+          {
+            "date": "2026-12-08",
+            "in": 22
+          },
+          {
+            "date": "2026-12-09",
+            "in": 22
+          },
+          {
+            "date": "2026-12-10",
+            "in": 21
+          }
+        ]
+      },
+      "road_status": {
+        "segment": "SR-190 Spruces and above",
+        "road": "snow covered",
+        "weather": "snow",
+        "restriction": "Traction devices required for all vehicles",
+        "severity": 2,
+        "updated": 1797016707
+      },
+      "facts": {
+        "new_snow_24h_in": 0
+      },
+      "cams": [],
+      "road_cams": [
+        {
+          "label": "Big Cottonwood Canyon Rd / SR-190 @ Solitude / MP 14.53, SL",
+          "image": "https://www.udottraffic.utah.gov/map/Cctv/179390",
+          "source": "UDOT",
+          "km": 0.2
+        },
+        {
+          "label": "Big Cottonwood Canyon Rd / SR-190 @ Brighton / MP 16.07, BTN",
+          "image": "https://www.udottraffic.utah.gov/map/Cctv/177322",
+          "source": "UDOT",
+          "km": 2.0
+        },
+        {
+          "label": "Big Cottonwood Canyon Rd / SR-190 @ Silver Fork / MP 12.54, SL",
+          "image": "https://www.udottraffic.utah.gov/map/Cctv/179316",
+          "source": "UDOT",
+          "km": 3.2
+        },
+        {
+          "label": "Big Cottonwood Canyon Rd / SR-190 @ Cardiff Fork / MP 10.74, SL",
+          "image": "https://www.udottraffic.utah.gov/map/Cctv/177824",
+          "source": "UDOT",
+          "km": 6.0
+        }
+      ],
+      "lots": [
+        {
+          "lot": "Moonbeam lot",
+          "image": null,
+          "youtube": "k5Lg7GsnMRs",
+          "frame": "data/lots/solitude-moonbeam-lot.jpg?t=1797045678",
+          "frame_cars": 111,
+          "zones": [
+            {
+              "name": "Back rows",
+              "method": "cover",
+              "cars": 110,
+              "capacity": 110
+            },
+            {
+              "name": "Center rows",
+              "method": "count",
+              "cars": 1,
+              "capacity": 70
+            },
+            {
+              "name": "East rows",
+              "method": "count",
+              "cars": 0,
+              "capacity": 16
+            }
+          ],
+          "cars": 111,
+          "capacity": 196,
+          "fill_pct": 57,
+          "minutes_to_full": null,
+          "measured_at": "2026-12-12T03:21:18.815190+00:00",
+          "history": [
+            {
+              "t": "2026-12-12T03:21:18.815190+00:00",
+              "pct": 57
+            }
+          ]
+        }
+      ],
+      "verdict": {
+        "label": "Good to go",
+        "tone": "ok",
+        "why": "traction law on"
+      }
+    },
+    {
+      "id": "parkcity",
+      "name": "Park City Mountain",
+      "area": "Park City",
+      "road": "SR-224",
+      "lat": 40.6514,
+      "lon": -111.508,
+      "parking": {
+        "rule": "Reservation daily before noon (Mountain Village lots)",
+        "book": "https://parkatparkcitymountain.com",
+        "price": "$29/day surface, $50 garage"
+      },
+      "pages": {
+        "status": "https://www.parkcitymountain.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx",
+        "webcams": "https://www.parkcitymountain.com/the-mountain/mountain-conditions/mountain-cams.aspx",
+        "parking": "https://www.parkcitymountain.com/explore-the-resort/during-your-stay/parking.aspx"
+      },
+      "youtube": null,
+      "youtube_channel": null,
+      "logo": "logos/parkcity.png",
+      "weather": {
+        "short": "Light Snow Likely",
+        "period": "Tonight",
+        "temp_f": 15,
+        "wind": "3 to 10 mph NW",
+        "periods": [
+          {
+            "name": "Tonight",
+            "short": "Light Snow Likely",
+            "temp_f": 15
+          },
+          {
+            "name": "Saturday",
+            "short": "Light Snow",
+            "temp_f": 20
+          },
+          {
+            "name": "Saturday Night",
+            "short": "Slight Chance Light Snow then Partly Cloudy",
+            "temp_f": 7
+          },
+          {
+            "name": "Sunday",
+            "short": "Partly Sunny then Chance Light Snow",
+            "temp_f": 21
+          }
+        ],
+        "next_24h_in": 3.2,
+        "next_72h_in": 4.0,
+        "snow_timeline": [
+          {
+            "start": "2026-12-12T00:00:00+00:00",
+            "in": 0.5
+          },
+          {
+            "start": "2026-12-12T06:00:00+00:00",
+            "in": 0.9
+          },
+          {
+            "start": "2026-12-12T12:00:00+00:00",
+            "in": 0.9
+          },
+          {
+            "start": "2026-12-12T18:00:00+00:00",
+            "in": 1.0
+          },
+          {
+            "start": "2026-12-13T00:00:00+00:00",
+            "in": 0.3
+          },
+          {
+            "start": "2026-12-13T06:00:00+00:00",
+            "in": 0.0
+          },
+          {
+            "start": "2026-12-13T12:00:00+00:00",
+            "in": 0.0
+          },
+          {
+            "start": "2026-12-13T18:00:00+00:00",
+            "in": 0.0
+          },
+          {
+            "start": "2026-12-14T00:00:00+00:00",
+            "in": 0.2
+          },
+          {
+            "start": "2026-12-14T06:00:00+00:00",
+            "in": 0.2
+          },
+          {
+            "start": "2026-12-14T12:00:00+00:00",
+            "in": 0.2
+          },
+          {
+            "start": "2026-12-14T18:00:00+00:00",
+            "in": 0.1
+          }
+        ]
+      },
+      "snowpack": {
+        "station": "Thaynes Canyon",
+        "distance_km": 3.8,
+        "elevation_ft": 9260.0,
+        "depth_in": 25,
+        "as_of": "2026-12-11 18:00",
+        "change_24h_in": 0,
+        "swe_in": 6.0,
+        "depth_30d": [
+          {
+            "date": "2026-11-11",
+            "in": 4
+          },
+          {
+            "date": "2026-11-12",
+            "in": 4
+          },
+          {
+            "date": "2026-11-13",
+            "in": 3
+          },
+          {
+            "date": "2026-11-14",
+            "in": 9
+          },
+          {
+            "date": "2026-11-15",
+            "in": 8
+          },
+          {
+            "date": "2026-11-16",
+            "in": 8
+          },
+          {
+            "date": "2026-11-17",
+            "in": 14
+          },
+          {
+            "date": "2026-11-18",
+            "in": 13
+          },
+          {
+            "date": "2026-11-19",
+            "in": 22
+          },
+          {
+            "date": "2026-11-20",
+            "in": 27
+          },
+          {
+            "date": "2026-11-21",
+            "in": 25
+          },
+          {
+            "date": "2026-11-22",
+            "in": 23
+          },
+          {
+            "date": "2026-11-23",
+            "in": 21
+          },
+          {
+            "date": "2026-11-24",
+            "in": 20
+          },
+          {
+            "date": "2026-11-25",
+            "in": 19
+          },
+          {
+            "date": "2026-11-26",
+            "in": 19
+          },
+          {
+            "date": "2026-11-27",
+            "in": 18
+          },
+          {
+            "date": "2026-11-28",
+            "in": 20
+          },
+          {
+            "date": "2026-11-29",
+            "in": 20
+          },
+          {
+            "date": "2026-11-30",
+            "in": 20
+          },
+          {
+            "date": "2026-12-01",
+            "in": 20
+          },
+          {
+            "date": "2026-12-02",
+            "in": 20
+          },
+          {
+            "date": "2026-12-03",
+            "in": 20
+          },
+          {
+            "date": "2026-12-04",
+            "in": 29
+          },
+          {
+            "date": "2026-12-05",
+            "in": 30
+          },
+          {
+            "date": "2026-12-06",
+            "in": 28
+          },
+          {
+            "date": "2026-12-07",
+            "in": 27
+          },
+          {
+            "date": "2026-12-08",
+            "in": 25
+          },
+          {
+            "date": "2026-12-09",
+            "in": 25
+          },
+          {
+            "date": "2026-12-10",
+            "in": 25
+          }
+        ]
+      },
+      "road_status": {
+        "segment": "SR-224 Kimball Jct to Park City",
+        "road": "patchy snow",
+        "weather": "snow",
+        "restriction": "none",
+        "severity": 0,
+        "updated": 1797016707
+      },
+      "facts": {
+        "lifts_open": 16,
+        "lifts_total": 44,
+        "runs_open": 62,
+        "runs_total": 349
+      },
+      "cams": [
+        "https://www.parkcitymountain.com/Assets/images/components/webcam/webcam-offline.jpg",
+        "https://ats.everesttech.net/ats/ats?cmd=RT&AdvertiserID=11600&platform=TUMRI&ActionID=151&ActionName=Vail_RT_Container&ut1=Park%20City:the%20mountain:mountain%20conditions:Park%20City%20Mountain%20Cams&ut2=https://www.parkcitymountain.com/the-mountain/mountain-conditions/mountain-cams.aspx&cachebuster=1797045609268",
+        "https://bat.bing.com/action/0?ti=137030852&Ver=2&mid=e257411d-9e2e-4769-b111-821828f1616b&bo=2&sid=ebdbe9c0f5da11f18820174ec273d32c&vid=ebdc0a40f5da11f19c816775a6841232&vids=0&msclkid=N&clxid=N&pi=0&lg=en-US&sw=1280&sh=720&sc=24&nwd=1&tl=Utah%20Live%20Mountain%20Cam%20%7C%20Park%20City%20Mountain%20Resort&p=https%3A%2F%2Fwww.parkcitymountain.com%2Fthe-mountain%2Fmountain-conditions%2Fmountain-cams.aspx&r=&lt=1197&evt=pageLoad&sv=2&asc=G&cdb=AQAS&rn=357296",
+        "https://player.brownrice.com/embed/parkcitymvsnowstake",
+        "https://player.brownrice.com/embed/parkcitycvsnowstake",
+        "https://player.brownrice.com/embed/parkcitylookoutcabin"
+      ],
+      "road_cams": [
+        {
+          "label": "Deer Valley Dr / SR-224 @ Bonanza Dr, PKC",
+          "image": "https://www.udottraffic.utah.gov/map/Cctv/178272",
+          "source": "UDOT",
+          "km": 0.7
+        },
+        {
+          "label": "Park Ave / SR-224 @ Kearns Blvd / SR-248, PKC",
+          "image": "https://www.udottraffic.utah.gov/map/Cctv/177337",
+          "source": "UDOT",
+          "km": 1.0
+        },
+        {
+          "label": "Deer Valley Dr / SR-224 @ Swede Alley, PKC",
+          "image": "https://www.udottraffic.utah.gov/map/Cctv/179685",
+          "source": "UDOT",
+          "km": 1.2
+        },
+        {
+          "label": "Park Ave / SR-224 @ Holiday Ranch Loop Rd / Payday Dr, PKC",
+          "image": "https://www.udottraffic.utah.gov/map/Cctv/179937",
+          "source": "UDOT",
+          "km": 2.0
+        }
+      ],
+      "lots": [],
+      "verdict": {
+        "label": "Good to go",
+        "tone": "ok",
+        "why": null
+      }
+    },
+    {
+      "id": "deervalley",
+      "name": "Deer Valley",
+      "area": "Park City",
+      "road": "US-40",
+      "lat": 40.6374,
+      "lon": -111.4783,
+      "parking": {
+        "rule": "Paid at Jordanelle base, QR code",
+        "book": "https://www.deervalley.com/plan-your-trip/getting-here/parking",
+        "price": "$25 weekday / $40 weekend (<=2 people)"
+      },
+      "pages": {
+        "status": "https://www.deervalley.com/explore-the-mountain/lift-and-trail-status",
+        "webcams": "https://www.deervalley.com/explore-the-mountain/webcams",
+        "parking": "https://www.deervalley.com/plan-your-trip/getting-here/parking"
+      },
+      "youtube": [
+        {
+          "id": "r8qiPv9XCOM",
+          "label": "Empire Express"
+        },
+        {
+          "id": "k8NiVrlQACQ",
+          "label": "Park Peak Snow Stake"
+        },
+        {
+          "id": "4vi7EiWba7E",
+          "label": "Ontario Snow Stake"
+        },
+        {
+          "id": "nJ54gJejVu4",
+          "label": "Snow Park Lodge"
+        },
+        {
+          "id": "uE_ent5rC3Y",
+          "label": "Silver Lake Lodge"
+        },
+        {
+          "id": "XZjubaPbamE",
+          "label": "Revelator Express"
+        },
+        {
+          "id": "sAjdqw-lzgI",
+          "label": "Sultan Express"
+        },
+        {
+          "id": "RaX_MhXETq4",
+          "label": "Hoodoo Express"
+        },
+        {
+          "id": "iNdfTLilLlU",
+          "label": "Sterling Express"
+        },
+        {
+          "id": "0shWeR7Fvpg",
+          "label": "Galena Express"
+        }
+      ],
+      "youtube_channel": "https://www.youtube.com/@deervalley/streams",
+      "logo": "logos/deervalley.png",
+      "weather": {
+        "short": "Light Snow Likely",
+        "period": "Tonight",
+        "temp_f": 15,
+        "wind": "5 to 10 mph NW",
+        "periods": [
+          {
+            "name": "Tonight",
+            "short": "Light Snow Likely",
+            "temp_f": 15
+          },
+          {
+            "name": "Saturday",
+            "short": "Light Snow Likely",
+            "temp_f": 17
+          },
+          {
+            "name": "Saturday Night",
+            "short": "Slight Chance Light Snow then Partly Cloudy",
+            "temp_f": 6
+          },
+          {
+            "name": "Sunday",
+            "short": "Partly Sunny then Chance Light Snow",
+            "temp_f": 18
+          }
+        ],
+        "next_24h_in": 2.9,
+        "next_72h_in": 3.6,
+        "snow_timeline": [
+          {
+            "start": "2026-12-12T00:00:00+00:00",
+            "in": 0.5
+          },
+          {
+            "start": "2026-12-12T06:00:00+00:00",
+            "in": 0.8
+          },
+          {
+            "start": "2026-12-12T12:00:00+00:00",
+            "in": 0.8
+          },
+          {
+            "start": "2026-12-12T18:00:00+00:00",
+            "in": 0.9
+          },
+          {
+            "start": "2026-12-13T00:00:00+00:00",
+            "in": 0.3
+          },
+          {
+            "start": "2026-12-13T06:00:00+00:00",
+            "in": 0.0
+          },
+          {
+            "start": "2026-12-13T12:00:00+00:00",
+            "in": 0.0
+          },
+          {
+            "start": "2026-12-13T18:00:00+00:00",
+            "in": 0.0
+          },
+          {
+            "start": "2026-12-14T00:00:00+00:00",
+            "in": 0.2
+          },
+          {
+            "start": "2026-12-14T06:00:00+00:00",
+            "in": 0.2
+          },
+          {
+            "start": "2026-12-14T12:00:00+00:00",
+            "in": 0.2
+          },
+          {
+            "start": "2026-12-14T18:00:00+00:00",
+            "in": 0.0
+          }
+        ]
+      },
+      "snowpack": {
+        "station": "Thaynes Canyon",
+        "distance_km": 4.9,
+        "elevation_ft": 9260.0,
+        "depth_in": 25,
+        "as_of": "2026-12-11 18:00",
+        "change_24h_in": 0,
+        "swe_in": 6.0,
+        "depth_30d": [
+          {
+            "date": "2026-11-11",
+            "in": 4
+          },
+          {
+            "date": "2026-11-12",
+            "in": 4
+          },
+          {
+            "date": "2026-11-13",
+            "in": 3
+          },
+          {
+            "date": "2026-11-14",
+            "in": 9
+          },
+          {
+            "date": "2026-11-15",
+            "in": 8
+          },
+          {
+            "date": "2026-11-16",
+            "in": 8
+          },
+          {
+            "date": "2026-11-17",
+            "in": 14
+          },
+          {
+            "date": "2026-11-18",
+            "in": 13
+          },
+          {
+            "date": "2026-11-19",
+            "in": 22
+          },
+          {
+            "date": "2026-11-20",
+            "in": 27
+          },
+          {
+            "date": "2026-11-21",
+            "in": 25
+          },
+          {
+            "date": "2026-11-22",
+            "in": 23
+          },
+          {
+            "date": "2026-11-23",
+            "in": 21
+          },
+          {
+            "date": "2026-11-24",
+            "in": 20
+          },
+          {
+            "date": "2026-11-25",
+            "in": 19
+          },
+          {
+            "date": "2026-11-26",
+            "in": 19
+          },
+          {
+            "date": "2026-11-27",
+            "in": 18
+          },
+          {
+            "date": "2026-11-28",
+            "in": 20
+          },
+          {
+            "date": "2026-11-29",
+            "in": 20
+          },
+          {
+            "date": "2026-11-30",
+            "in": 20
+          },
+          {
+            "date": "2026-12-01",
+            "in": 20
+          },
+          {
+            "date": "2026-12-02",
+            "in": 20
+          },
+          {
+            "date": "2026-12-03",
+            "in": 20
+          },
+          {
+            "date": "2026-12-04",
+            "in": 29
+          },
+          {
+            "date": "2026-12-05",
+            "in": 30
+          },
+          {
+            "date": "2026-12-06",
+            "in": 28
+          },
+          {
+            "date": "2026-12-07",
+            "in": 27
+          },
+          {
+            "date": "2026-12-08",
+            "in": 25
+          },
+          {
+            "date": "2026-12-09",
+            "in": 25
+          },
+          {
+            "date": "2026-12-10",
+            "in": 25
+          }
+        ]
+      },
+      "road_status": {
+        "segment": "US-40 Silver Ck Jct to Mayflower Summit",
+        "road": "wet",
+        "weather": "Fair",
+        "restriction": "none",
+        "severity": 0,
+        "updated": 1797016707
+      },
+      "facts": {},
+      "cams": [
+        "https://www.deervalley.com/_Incapsula_Resource?SWUDNSAI=31&xinfo=18-115665941-0%20pNNN%20RT%281796585209792%2010906%29%20q%280%20-1%20-1%20-1%29%20r%280%20-1%29%20B12%2814%2c0%2c0%29%20U12&incident_id=502000880355933443-681751317252019730&edet=12&cinfo=0e0000004edc&rpinfo=312&cts=aMY3%2f9pGi6DKx6E2ZvFfCAm45F7r92E0UWvCidKz17Qw3QpoVuXHcAqQFkPEBdU%2b&cip=64.236.134.229&mth=GET"
+      ],
+      "road_cams": [
+        {
+          "label": "Deer Valley Dr / SR-224 @ Swede Alley, PKC",
+          "image": "https://www.udottraffic.utah.gov/map/Cctv/179685",
+          "source": "UDOT",
+          "km": 1.7
+        },
+        {
+          "label": "SR-224 / Marsac Ave RWIS SB @ Ontario Mine / MP 3.22, PKC",
+          "image": "https://www.udottraffic.utah.gov/map/Cctv/177340",
+          "source": "UDOT",
+          "km": 2.1
+        },
+        {
+          "label": "US-40 RWIS SB @ Mayflower Summit / MP 6.13, WA",
+          "image": "https://www.udottraffic.utah.gov/map/Cctv/178964",
+          "source": "UDOT",
+          "km": 2.5
+        },
+        {
+          "label": "Deer Valley Dr / SR-224 @ Bonanza Dr, PKC",
+          "image": "https://www.udottraffic.utah.gov/map/Cctv/178272",
+          "source": "UDOT",
+          "km": 3.0
+        }
+      ],
+      "lots": [],
+      "verdict": {
+        "label": "Good to go",
+        "tone": "ok",
+        "why": null
+      }
+    },
+    {
+      "id": "snowbasin",
+      "name": "Snowbasin",
+      "area": "Ogden Valley",
+      "road": "SR-226",
+      "lat": 41.216,
+      "lon": -111.8569,
+      "parking": {
+        "rule": "Free, no reservation",
+        "price": "free"
+      },
+      "pages": {
+        "status": "https://www.snowbasin.com/the-mountain/mountain-report/",
+        "webcams": "https://www.snowbasin.com/the-mountain/web-cams/"
+      },
+      "youtube": null,
+      "youtube_channel": null,
+      "logo": "logos/snowbasin.png",
+      "weather": {
+        "short": "Chance Light Snow",
+        "period": "Tonight",
+        "temp_f": 17,
+        "wind": "3 mph W",
+        "periods": [
+          {
+            "name": "Tonight",
+            "short": "Chance Light Snow",
+            "temp_f": 17
+          },
+          {
+            "name": "Saturday",
+            "short": "Chance Light Snow",
+            "temp_f": 18
+          },
+          {
+            "name": "Saturday Night",
+            "short": "Slight Chance Light Snow then Mostly Clear",
+            "temp_f": 11
+          },
+          {
+            "name": "Sunday",
+            "short": "Partly Sunny then Chance Light Snow",
+            "temp_f": 20
+          }
+        ],
+        "next_24h_in": 2.8,
+        "next_72h_in": 3.5,
+        "snow_timeline": [
+          {
+            "start": "2026-12-12T00:00:00+00:00",
+            "in": 0.5
+          },
+          {
+            "start": "2026-12-12T06:00:00+00:00",
+            "in": 0.8
+          },
+          {
+            "start": "2026-12-12T12:00:00+00:00",
+            "in": 1.0
+          },
+          {
+            "start": "2026-12-12T18:00:00+00:00",
+            "in": 0.8
+          },
+          {
+            "start": "2026-12-13T00:00:00+00:00",
+            "in": 0.0
+          },
+          {
+            "start": "2026-12-13T06:00:00+00:00",
+            "in": 0.0
+          },
+          {
+            "start": "2026-12-13T12:00:00+00:00",
+            "in": 0.0
+          },
+          {
+            "start": "2026-12-13T18:00:00+00:00",
+            "in": 0.0
+          },
+          {
+            "start": "2026-12-14T00:00:00+00:00",
+            "in": 0.2
+          },
+          {
+            "start": "2026-12-14T06:00:00+00:00",
+            "in": 0.0
+          },
+          {
+            "start": "2026-12-14T12:00:00+00:00",
+            "in": 0.3
+          },
+          {
+            "start": "2026-12-14T18:00:00+00:00",
+            "in": 0.1
+          }
+        ]
+      },
+      "snowpack": {
+        "station": "Powder Mountain",
+        "distance_km": 19.1,
+        "elevation_ft": 8490.0,
+        "depth_in": 30,
+        "as_of": "2026-12-11 18:00",
+        "change_24h_in": 2,
+        "swe_in": 6.7,
+        "depth_30d": [
+          {
+            "date": "2026-11-11",
+            "in": 2
+          },
+          {
+            "date": "2026-11-12",
+            "in": 2
+          },
+          {
+            "date": "2026-11-13",
+            "in": 2
+          },
+          {
+            "date": "2026-11-14",
+            "in": 5
+          },
+          {
+            "date": "2026-11-15",
+            "in": 5
+          },
+          {
+            "date": "2026-11-16",
+            "in": 4
+          },
+          {
+            "date": "2026-11-17",
+            "in": 15
+          },
+          {
+            "date": "2026-11-18",
+            "in": 16
+          },
+          {
+            "date": "2026-11-19",
+            "in": 17
+          },
+          {
+            "date": "2026-11-20",
+            "in": 24
+          },
+          {
+            "date": "2026-11-21",
+            "in": 23
+          },
+          {
+            "date": "2026-11-22",
+            "in": 22
+          },
+          {
+            "date": "2026-11-23",
+            "in": 20
+          },
+          {
+            "date": "2026-11-24",
+            "in": 20
+          },
+          {
+            "date": "2026-11-25",
+            "in": 19
+          },
+          {
+            "date": "2026-11-26",
+            "in": 19
+          },
+          {
+            "date": "2026-11-27",
+            "in": 18
+          },
+          {
+            "date": "2026-11-28",
+            "in": 18
+          },
+          {
+            "date": "2026-11-29",
+            "in": 18
+          },
+          {
+            "date": "2026-11-30",
+            "in": 19
+          },
+          {
+            "date": "2026-12-01",
+            "in": 19
+          },
+          {
+            "date": "2026-12-02",
+            "in": 18
+          },
+          {
+            "date": "2026-12-03",
+            "in": 18
+          },
+          {
+            "date": "2026-12-04",
+            "in": 29
+          },
+          {
+            "date": "2026-12-05",
+            "in": 32
+          },
+          {
+            "date": "2026-12-06",
+            "in": 30
+          },
+          {
+            "date": "2026-12-07",
+            "in": 29
+          },
+          {
+            "date": "2026-12-08",
+            "in": 27
+          }
+        ]
+      },
+      "road_status": {
+        "segment": "SR-226 to Snowbasin",
+        "road": "icy spots",
+        "weather": "Fair",
+        "restriction": "none",
+        "severity": 0,
+        "updated": 1797016707
+      },
+      "facts": {
+        "lifts_open": 6,
+        "lifts_total": 13,
+        "runs_open": 27,
+        "runs_total": 115,
+        "new_snow_24h_in": 0,
+        "base_in": 33
+      },
+      "cams": [
+        "https://ad.ipredictive.com/d/track/event?upid=116495&url=https%3A%2F%2Fwww.snowbasin.com%2Fthe-mountain%2Fweb-cams%2F&val=undefined&p1=undefined&p2=undefined&p3=undefined&cache_buster=[timestamp]&ps=2",
+        "https://b15.hdrelay.com/camera/1b6ed87c-f919-4e59-b9cc-7480e3ca31c3/snapshot",
+        "https://b15.hdrelay.com/camera/62101a0b8db58d080b9eac83/snapshot",
+        "https://b15.hdrelay.com/camera/61e1c2e0faf0bf0b5629ac59/snapshot",
+        "https://b15.hdrelay.com/camera/6192dd615233cdcad76d7dba/snapshot",
+        "https://b15.hdrelay.com/camera/621944828db58d080b9eac8b/snapshot"
+      ],
+      "road_cams": [
+        {
+          "label": "SR-226 @ Snow Basin / MP 0.7, WB",
+          "image": "https://www.udottraffic.utah.gov/map/Cctv/179250",
+          "source": "UDOT",
+          "km": 0.6
+        },
+        {
+          "label": "SR-167 / Trappers Loop RWIS SB @ SR-226 / Snow Basin Rd / MP 6.92, WB",
+          "image": "https://www.udottraffic.utah.gov/map/Cctv/178027",
+          "source": "UDOT",
+          "km": 3.5
+        },
+        {
+          "label": "SR-39 / Ogden Canyon @ Milepost 13.24, WB",
+          "image": "https://www.udottraffic.utah.gov/map/Cctv/179479",
+          "source": "UDOT",
+          "km": 4.2
+        },
+        {
+          "label": "SR-39 / Ogden Canyon @ SR-158 / MP 13.8, EB",
+          "image": "https://www.udottraffic.utah.gov/map/Cctv/178954",
+          "source": "UDOT",
+          "km": 4.4
+        }
+      ],
+      "lots": [],
+      "verdict": {
+        "label": "Good to go",
+        "tone": "ok",
+        "why": null
+      }
+    },
+    {
+      "id": "powdermountain",
+      "name": "Powder Mountain",
+      "area": "Ogden Valley",
+      "road": "SR-158",
+      "lat": 41.379,
+      "lon": -111.7807,
+      "parking": {
+        "rule": "First come, first served",
+        "price": "$12 weekends + holidays"
+      },
+      "pages": {
+        "status": "https://powdermountain.com/conditions",
+        "webcams": "https://powdermountain.com/conditions#webcams"
+      },
+      "youtube": null,
+      "youtube_channel": null,
+      "logo": "logos/powdermountain.svg",
+      "weather": {
+        "short": "Chance Light Snow",
+        "period": "Tonight",
+        "temp_f": 11,
+        "wind": "10 mph W",
+        "periods": [
+          {
+            "name": "Tonight",
+            "short": "Chance Light Snow",
+            "temp_f": 11
+          },
+          {
+            "name": "Saturday",
+            "short": "Chance Light Snow",
+            "temp_f": 13
+          },
+          {
+            "name": "Saturday Night",
+            "short": "Slight Chance Light Snow then Partly Cloudy",
+            "temp_f": 6
+          },
+          {
+            "name": "Sunday",
+            "short": "Partly Sunny then Chance Light Snow",
+            "temp_f": 16
+          }
+        ],
+        "next_24h_in": 2.5,
+        "next_72h_in": 3.4,
+        "snow_timeline": [
+          {
+            "start": "2026-12-12T00:00:00+00:00",
+            "in": 0.6
+          },
+          {
+            "start": "2026-12-12T06:00:00+00:00",
+            "in": 0.6
+          },
+          {
+            "start": "2026-12-12T12:00:00+00:00",
+            "in": 0.8
+          },
+          {
+            "start": "2026-12-12T18:00:00+00:00",
+            "in": 0.8
+          },
+          {
+            "start": "2026-12-13T00:00:00+00:00",
+            "in": 0.1
+          },
+          {
+            "start": "2026-12-13T06:00:00+00:00",
+            "in": 0.0
+          },
+          {
+            "start": "2026-12-13T12:00:00+00:00",
+            "in": 0.0
+          },
+          {
+            "start": "2026-12-13T18:00:00+00:00",
+            "in": 0.0
+          },
+          {
+            "start": "2026-12-14T00:00:00+00:00",
+            "in": 0.2
+          },
+          {
+            "start": "2026-12-14T06:00:00+00:00",
+            "in": 0.2
+          },
+          {
+            "start": "2026-12-14T12:00:00+00:00",
+            "in": 0.2
+          },
+          {
+            "start": "2026-12-14T18:00:00+00:00",
+            "in": 0.2
+          }
+        ]
+      },
+      "snowpack": {
+        "station": "Powder Mountain",
+        "distance_km": 1.3,
+        "elevation_ft": 8490.0,
+        "depth_in": 30,
+        "as_of": "2026-12-11 18:00",
+        "change_24h_in": 2,
+        "swe_in": 6.7,
+        "depth_30d": [
+          {
+            "date": "2026-11-11",
+            "in": 2
+          },
+          {
+            "date": "2026-11-12",
+            "in": 2
+          },
+          {
+            "date": "2026-11-13",
+            "in": 2
+          },
+          {
+            "date": "2026-11-14",
+            "in": 5
+          },
+          {
+            "date": "2026-11-15",
+            "in": 5
+          },
+          {
+            "date": "2026-11-16",
+            "in": 4
+          },
+          {
+            "date": "2026-11-17",
+            "in": 15
+          },
+          {
+            "date": "2026-11-18",
+            "in": 16
+          },
+          {
+            "date": "2026-11-19",
+            "in": 17
+          },
+          {
+            "date": "2026-11-20",
+            "in": 24
+          },
+          {
+            "date": "2026-11-21",
+            "in": 23
+          },
+          {
+            "date": "2026-11-22",
+            "in": 22
+          },
+          {
+            "date": "2026-11-23",
+            "in": 20
+          },
+          {
+            "date": "2026-11-24",
+            "in": 20
+          },
+          {
+            "date": "2026-11-25",
+            "in": 19
+          },
+          {
+            "date": "2026-11-26",
+            "in": 19
+          },
+          {
+            "date": "2026-11-27",
+            "in": 18
+          },
+          {
+            "date": "2026-11-28",
+            "in": 18
+          },
+          {
+            "date": "2026-11-29",
+            "in": 18
+          },
+          {
+            "date": "2026-11-30",
+            "in": 19
+          },
+          {
+            "date": "2026-12-01",
+            "in": 19
+          },
+          {
+            "date": "2026-12-02",
+            "in": 18
+          },
+          {
+            "date": "2026-12-03",
+            "in": 18
+          },
+          {
+            "date": "2026-12-04",
+            "in": 29
+          },
+          {
+            "date": "2026-12-05",
+            "in": 32
+          },
+          {
+            "date": "2026-12-06",
+            "in": 30
+          },
+          {
+            "date": "2026-12-07",
+            "in": 29
+          },
+          {
+            "date": "2026-12-08",
+            "in": 27
+          }
+        ]
+      },
+      "road_status": {
+        "segment": "SR-158 to Powder Mountain",
+        "road": "icy spots",
+        "weather": "Fair",
+        "restriction": "none",
+        "severity": 0,
+        "updated": 1797016707
+      },
+      "facts": {
+        "base_in": 28
+      },
+      "cams": [
+        "https://storage.googleapis.com/prism-cam-00107/360.jpg?t=1797045600000",
+        "https://storage.googleapis.com/prism-cam-00107/1080-watermark.jpg?t=1797045600000",
+        "https://storage.googleapis.com/prism-cam-00107/360.jpg?t=1797045660000",
+        "https://storage.googleapis.com/prism-cam-00107/1080-watermark.jpg?t=1797045660000"
+      ],
+      "road_cams": [
+        {
+          "label": "SR-158 @ Powder Mountain / MP 11.62, WB",
+          "image": "https://www.udottraffic.utah.gov/map/Cctv/179677",
+          "source": "UDOT",
+          "km": 0.3
+        },
+        {
+          "label": "SR-158 @ Milepost 8.33, WB",
+          "image": "https://www.udottraffic.utah.gov/map/Cctv/179759",
+          "source": "UDOT",
+          "km": 3.9
+        }
+      ],
+      "lots": [],
+      "verdict": {
+        "label": "Good to go",
+        "tone": "ok",
+        "why": null
+      }
+    },
+    {
+      "id": "sundance",
+      "name": "Sundance",
+      "area": "Provo Canyon",
+      "road": "SR-92",
+      "lat": 40.3929,
+      "lon": -111.5888,
+      "parking": {
+        "rule": "Lot A reservation; Mountain Camp lots first come",
+        "book": "https://parksundanceresort.com",
+        "price": "Lot A $55 reserved / $45 on-demand"
+      },
+      "pages": {
+        "status": "https://www.sundanceresort.com/mountain-report/",
+        "webcams": "https://www.sundanceresort.com/webcams/"
+      },
+      "youtube": null,
+      "youtube_channel": null,
+      "logo": "logos/sundance.png",
+      "weather": {
+        "short": "Slight Chance Light Snow then Partly Cloudy",
+        "period": "Tonight",
+        "temp_f": 17,
+        "wind": "3 to 7 mph SSW",
+        "periods": [
+          {
+            "name": "Tonight",
+            "short": "Slight Chance Light Snow then Partly Cloudy",
+            "temp_f": 17
+          },
+          {
+            "name": "Saturday",
+            "short": "Chance Light Snow",
+            "temp_f": 24
+          },
+          {
+            "name": "Saturday Night",
+            "short": "Chance Light Snow then Mostly Clear",
+            "temp_f": 13
+          },
+          {
+            "name": "Sunday",
+            "short": "Mostly Sunny then Chance Light Snow",
+            "temp_f": 24
+          }
+        ],
+        "next_24h_in": 1.4,
+        "next_72h_in": 1.7,
+        "snow_timeline": [
+          {
+            "start": "2026-12-12T00:00:00+00:00",
+            "in": 0.2
+          },
+          {
+            "start": "2026-12-12T06:00:00+00:00",
+            "in": 0.2
+          },
+          {
+            "start": "2026-12-12T12:00:00+00:00",
+            "in": 0.4
+          },
+          {
+            "start": "2026-12-12T18:00:00+00:00",
+            "in": 0.5
+          },
+          {
+            "start": "2026-12-13T00:00:00+00:00",
+            "in": 0.3
+          },
+          {
+            "start": "2026-12-13T06:00:00+00:00",
+            "in": 0.0
+          },
+          {
+            "start": "2026-12-13T12:00:00+00:00",
+            "in": 0.0
+          },
+          {
+            "start": "2026-12-13T18:00:00+00:00",
+            "in": 0.0
+          },
+          {
+            "start": "2026-12-14T00:00:00+00:00",
+            "in": 0.0
+          },
+          {
+            "start": "2026-12-14T06:00:00+00:00",
+            "in": 0.2
+          },
+          {
+            "start": "2026-12-14T12:00:00+00:00",
+            "in": 0.0
+          },
+          {
+            "start": "2026-12-14T18:00:00+00:00",
+            "in": 0.0
+          }
+        ]
+      },
+      "snowpack": {
+        "station": "Timpanogos Divide",
+        "distance_km": 4.6,
+        "elevation_ft": 8180.0,
+        "depth_in": 20,
+        "as_of": "2026-12-11 19:00",
+        "change_24h_in": -1,
+        "swe_in": 5.2,
+        "depth_30d": [
+          {
+            "date": "2026-11-11",
+            "in": 0
+          },
+          {
+            "date": "2026-11-12",
+            "in": 0
+          },
+          {
+            "date": "2026-11-13",
+            "in": 0
+          },
+          {
+            "date": "2026-11-14",
+            "in": 2
+          },
+          {
+            "date": "2026-11-15",
+            "in": 2
+          },
+          {
+            "date": "2026-11-16",
+            "in": 2
+          },
+          {
+            "date": "2026-11-17",
+            "in": 12
+          },
+          {
+            "date": "2026-11-18",
+            "in": 10
+          },
+          {
+            "date": "2026-11-19",
+            "in": 17
+          },
+          {
+            "date": "2026-11-20",
+            "in": 20
+          },
+          {
+            "date": "2026-11-21",
+            "in": 18
+          },
+          {
+            "date": "2026-11-22",
+            "in": 18
+          },
+          {
+            "date": "2026-11-23",
+            "in": 16
+          },
+          {
+            "date": "2026-11-24",
+            "in": 16
+          },
+          {
+            "date": "2026-11-25",
+            "in": 16
+          },
+          {
+            "date": "2026-11-26",
+            "in": 16
+          },
+          {
+            "date": "2026-11-27",
+            "in": 14
+          },
+          {
+            "date": "2026-11-28",
+            "in": 14
+          },
+          {
+            "date": "2026-11-29",
+            "in": 14
+          },
+          {
+            "date": "2026-11-30",
+            "in": 14
+          },
+          {
+            "date": "2026-12-01",
+            "in": 13
+          },
+          {
+            "date": "2026-12-02",
+            "in": 14
+          },
+          {
+            "date": "2026-12-03",
+            "in": 14
+          },
+          {
+            "date": "2026-12-04",
+            "in": 24
+          },
+          {
+            "date": "2026-12-05",
+            "in": 25
+          },
+          {
+            "date": "2026-12-06",
+            "in": 23
+          },
+          {
+            "date": "2026-12-07",
+            "in": 22
+          },
+          {
+            "date": "2026-12-08",
+            "in": 22
+          },
+          {
+            "date": "2026-12-09",
+            "in": 21
+          },
+          {
+            "date": "2026-12-10",
+            "in": 22
+          }
+        ]
+      },
+      "road_status": {
+        "segment": "SR-92 to Sundance",
+        "road": "Dry",
+        "weather": "Fair",
+        "restriction": "none",
+        "severity": 0,
+        "updated": 1797016707
+      },
+      "facts": {
+        "new_snow_24h_in": 0,
+        "base_in": 38
+      },
+      "cams": [
+        "https://bat.bing.net/action/0?ti=343154653&tm=gtm002&Ver=2&mid=1c8c8ada-e1b4-4090-8c32-766c5a7fac27&bo=2&pi=0&lg=en-US&sw=1280&sh=720&sc=24&nwd=1&tl=Webcams%20%7C%20Sundance%20Mountain%20Resort&p=https%3A%2F%2Fwww.sundanceresort.com%2Fwebcams%2F&r=&lt=1255&evt=pageLoad&sv=2&asc=D&cdb=AQcB&rn=417955",
+        "https://watch.hdrelay.io/player.html?cam=cam_sundance_mountain___mandan_summit_1781718266360&profile=p_mqiel6k222qk&sig=885e539056c1c4a30d376f68&exp=1813421079947"
+      ],
+      "road_cams": [
+        {
+          "label": "Alpine Loop / SR-92 @ East Toll Booth / MP 22.5, UT",
+          "image": "https://www.udottraffic.utah.gov/map/Cctv/178280",
+          "source": "UDOT",
+          "km": 1.9
+        },
+        {
+          "label": "Provo Canyon Rd / US-189 @ Fishermens / MP 15.46",
+          "image": "https://www.udottraffic.utah.gov/map/Cctv/178211",
+          "source": "UDOT",
+          "km": 3.5
+        },
+        {
+          "label": "Provo Canyon Rd / US-189 @ Meadow Dr / MP 16.25, WA",
+          "image": "https://www.udottraffic.utah.gov/map/Cctv/178315",
+          "source": "UDOT",
+          "km": 3.6
+        },
+        {
+          "label": "Provo Canyon Rd / US-189 @ Alpine Scenic Hwy / SR-92 / MP 14.26, UT",
+          "image": "https://www.udottraffic.utah.gov/map/Cctv/177604",
+          "source": "UDOT",
+          "km": 4.1
+        }
+      ],
+      "lots": [],
+      "verdict": {
+        "label": "Good to go",
+        "tone": "ok",
+        "why": null
+      }
+    }
+  ],
+  "drives": [
+    {
+      "id": "lcc",
+      "name": "Little Cottonwood",
+      "to": "the top",
+      "resorts": [
+        "Alta",
+        "Snowbird"
+      ],
+      "time": null,
+      "road_status": {
+        "segment": "SR-210 Upper Little Cottonwood Canyon",
+        "road": "snow covered",
+        "weather": "snow",
+        "restriction": "Traction devices required for all vehicles",
+        "severity": 2,
+        "updated": 1797016707
+      },
+      "weather": {
+        "risk": "ice",
+        "coldest": {
+          "name": "SR-210 @ Alta",
+          "surface_f": 16.2,
+          "air_f": 13.02,
+          "status": "Snow",
+          "ice": true,
+          "gust_mph": 20.17
+        },
+        "icy": [
+          "SR-210 @ Powerhouse",
+          "SR-210 @ White Pine",
+          "SR-210 @ Alta"
+        ],
+        "gust": {
+          "name": "SR-210 @ White Pine",
+          "surface_f": 20.3,
+          "air_f": 11.0,
+          "status": "Wet",
+          "ice": true,
+          "gust_mph": 28.5
+        },
+        "stations": 3,
+        "top": {
+          "name": "SR-210 @ Alta",
+          "surface_f": 16.2,
+          "air_f": 13.02,
+          "status": "Snow",
+          "ice": true,
+          "gust_mph": 20.17
+        }
+      },
+      "stations": [
+        {
+          "name": "SR-210 @ Powerhouse",
+          "surface_f": 25.0,
+          "air_f": 24.84,
+          "status": "Wet",
+          "ice": true,
+          "gust_mph": 9.64
+        },
+        {
+          "name": "SR-210 @ White Pine",
+          "surface_f": 20.3,
+          "air_f": 11.0,
+          "status": "Wet",
+          "ice": true,
+          "gust_mph": 28.5
+        },
+        {
+          "name": "SR-210 @ Alta",
+          "surface_f": 16.2,
+          "air_f": 13.02,
+          "status": "Snow",
+          "ice": true,
+          "gust_mph": 20.17
+        }
+      ],
+      "usual": 21,
+      "history": []
+    },
+    {
+      "id": "bcc",
+      "name": "Big Cottonwood",
+      "to": "the top",
+      "resorts": [
+        "Brighton",
+        "Solitude"
+      ],
+      "time": null,
+      "road_status": {
+        "segment": "SR-190 Spruces and above",
+        "road": "snow covered",
+        "weather": "snow",
+        "restriction": "Traction devices required for all vehicles",
+        "severity": 2,
+        "updated": 1797016707
+      },
+      "weather": {
+        "risk": "ice",
+        "coldest": {
+          "name": "SR-190 @ MP 16 Brighton",
+          "surface_f": 17.2,
+          "air_f": 13.84,
+          "status": "Snow",
+          "ice": true,
+          "gust_mph": 13.37
+        },
+        "icy": [
+          "SR-190 @ Torpedo Hill",
+          "SR-190 @ S-Turns",
+          "SR-190 @ MP 16 Brighton"
+        ],
+        "gust": {
+          "name": "SR-190 @ S-Turns",
+          "surface_f": 25.0,
+          "air_f": 24.12,
+          "status": "Wet",
+          "ice": true,
+          "gust_mph": 20.6
+        },
+        "stations": 4,
+        "top": {
+          "name": "SR-190 @ MP 16 Brighton",
+          "surface_f": 17.2,
+          "air_f": 13.84,
+          "status": "Snow",
+          "ice": true,
+          "gust_mph": 13.37
+        }
+      },
+      "stations": [
+        {
+          "name": "SR-190 @ Torpedo Hill",
+          "surface_f": 26.8,
+          "air_f": 27.46,
+          "status": "Damp",
+          "ice": true,
+          "gust_mph": 17.1
+        },
+        {
+          "name": "SR-190 @ S-Turns",
+          "surface_f": 25.0,
+          "air_f": 24.12,
+          "status": "Wet",
+          "ice": true,
+          "gust_mph": 20.6
+        },
+        {
+          "name": "SR-190 @ Cardiff",
+          "surface_f": 21.2,
+          "air_f": 18.48,
+          "status": "Slushy",
+          "ice": false,
+          "gust_mph": 11.62
+        },
+        {
+          "name": "SR-190 @ MP 16 Brighton",
+          "surface_f": 17.2,
+          "air_f": 13.84,
+          "status": "Snow",
+          "ice": true,
+          "gust_mph": 13.37
+        }
+      ],
+      "usual": 22,
+      "history": []
+    },
+    {
+      "id": "pc",
+      "name": "Parleys to Park City",
+      "to": "Park City",
+      "resorts": [
+        "Park City Mountain",
+        "Deer Valley"
+      ],
+      "time": {
+        "minutes": 20,
+        "from": "I-80 at 1900 E",
+        "sign": "I-80 EB @ 1900 E / MP 126, SLC",
+        "updated": 1797045670
+      },
+      "road_status": {
+        "segment": "SR-224 Kimball Jct to Park City",
+        "road": "patchy snow",
+        "weather": "snow",
+        "restriction": "none",
+        "severity": 0,
+        "updated": 1797016707
+      },
+      "weather": {
+        "risk": "ice",
+        "coldest": {
+          "name": "I-80 @ Kimball Jct",
+          "surface_f": 22.6,
+          "air_f": 20.54,
+          "status": "Snow",
+          "ice": true,
+          "gust_mph": 18.19
+        },
+        "icy": [
+          "I-80 @ MP 128 Mouth of Parleys",
+          "I-80 @ Parleys Canyon Quarry EB",
+          "I-80 @ MP 132 Mt. Aire EB",
+          "I-80 @ MP 136 Lambs Canyon EB",
+          "I-80 @ Kimball Jct",
+          "SR-224 @ Meadows Drive"
+        ],
+        "gust": {
+          "name": "I-80 @ Kimball Jct",
+          "surface_f": 22.6,
+          "air_f": 20.54,
+          "status": "Snow",
+          "ice": true,
+          "gust_mph": 18.19
+        },
+        "stations": 7,
+        "top": {
+          "name": "SR-224 @ Meadows Drive",
+          "surface_f": 23.9,
+          "air_f": 20.48,
+          "status": "Snow",
+          "ice": true,
+          "gust_mph": 14.03
+        }
+      },
+      "stations": [
+        {
+          "name": "I-80 @ MP 128 Mouth of Parleys",
+          "surface_f": 31.8,
+          "air_f": 29.78,
+          "status": "Damp",
+          "ice": true,
+          "gust_mph": 4.82
+        },
+        {
+          "name": "I-80 @ Parleys Canyon Quarry EB",
+          "surface_f": 29.8,
+          "air_f": 29.24,
+          "status": "Damp",
+          "ice": true,
+          "gust_mph": 9.21
+        },
+        {
+          "name": "I-80 @ MP 132 Mt. Aire EB",
+          "surface_f": 28.2,
+          "air_f": null,
+          "status": "Damp",
+          "ice": true,
+          "gust_mph": null
+        },
+        {
+          "name": "I-80 @ MP 136 Lambs Canyon EB",
+          "surface_f": 25.2,
+          "air_f": 23.36,
+          "status": "Wet",
+          "ice": true,
+          "gust_mph": 15.56
+        },
+        {
+          "name": "I-80 @ Parleys Summit",
+          "surface_f": null,
+          "air_f": 19.2,
+          "status": null,
+          "ice": false,
+          "gust_mph": 17.88
+        },
+        {
+          "name": "I-80 @ Kimball Jct",
+          "surface_f": 22.6,
+          "air_f": 20.54,
+          "status": "Snow",
+          "ice": true,
+          "gust_mph": 18.19
+        },
+        {
+          "name": "SR-224 @ Meadows Drive",
+          "surface_f": 23.9,
+          "air_f": 20.48,
+          "status": "Snow",
+          "ice": true,
+          "gust_mph": 14.03
+        }
+      ],
+      "usual": 13,
+      "history": [
+        {
+          "t": "2026-12-12T03:22:26+00:00",
+          "min": 20
+        }
+      ]
+    }
+  ],
+  "errors": []
+}
