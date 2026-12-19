@@ -1,0 +1,74 @@
+{
+  "alta": {
+    "today": "2026-12-19",
+    "count_day": "2026-12-19",
+    "count": 0,
+    "parking_day": "2026-12-19",
+    "parking_lvl": 0,
+    "storm": false
+  },
+  "snowbird": {
+    "today": "2026-12-19",
+    "count_day": "2026-12-19",
+    "count": 0,
+    "parking_day": "2026-12-19",
+    "parking_lvl": 0,
+    "storm": false
+  },
+  "brighton": {
+    "today": "2026-12-19",
+    "count_day": "2026-12-19",
+    "count": 0,
+    "parking_day": "2026-12-19",
+    "parking_lvl": 0,
+    "storm": false
+  },
+  "solitude": {
+    "today": "2026-12-19",
+    "count_day": "2026-12-19",
+    "count": 2,
+    "parking_day": "2026-12-19",
+    "parking_lvl": 2,
+    "storm": false
+  },
+  "parkcity": {
+    "today": "2026-12-19",
+    "count_day": "2026-12-19",
+    "count": 0,
+    "parking_day": "2026-12-19",
+    "parking_lvl": 0,
+    "storm": false
+  },
+  "deervalley": {
+    "today": "2026-12-19",
+    "count_day": "2026-12-19",
+    "count": 0,
+    "parking_day": "2026-12-19",
+    "parking_lvl": 0,
+    "storm": false
+  },
+  "snowbasin": {
+    "today": "2026-12-19",
+    "count_day": "2026-12-19",
+    "count": 0,
+    "parking_day": "2026-12-19",
+    "parking_lvl": 0,
+    "storm": false
+  },
+  "powdermountain": {
+    "today": "2026-12-19",
+    "count_day": "2026-12-19",
+    "count": 0,
+    "parking_day": "2026-12-19",
+    "parking_lvl": 0,
+    "storm": false
+  },
+  "sundance": {
+    "today": "2026-12-19",
+    "count_day": "2026-12-19",
+    "count": 0,
+    "parking_day": "2026-12-19",
+    "parking_lvl": 0,
+    "storm": false
+  }
+}

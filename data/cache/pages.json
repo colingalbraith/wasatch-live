@@ -1,0 +1,66 @@
+{
+  "https://www.alta.com/lift-terrain-status": {
+    "hash": "18673af0d88554b9f39a238cc14d0a6f1fe47bbb",
+    "llm": null
+  },
+  "https://www.alta.com/weather": {
+    "hash": "50a5c6060d7bffa441cfc8582154355996428d37",
+    "llm": null
+  },
+  "https://www.alta.com/parking-and-road": {
+    "hash": "23f85b4811576ca4c2dce34a0e96027145022b63",
+    "llm": null
+  },
+  "https://www.snowbird.com/the-mountain/mountain-report/": {
+    "hash": "48eb92864baf09132c0333888190c56ab89de677",
+    "llm": null
+  },
+  "https://www.snowbird.com/parking/": {
+    "hash": "47fcf0826188e7a89a966987f2d504ee8a44bf4e",
+    "llm": null
+  },
+  "https://brightonresort.com/conditions": {
+    "hash": "c245fc6874eb3c445453771bcf5e7cec299f333a",
+    "llm": null
+  },
+  "https://brightonresort.com/parking": {
+    "hash": "13cf66848257859fc0b17fbe3ff41ae9ef4bc20a",
+    "llm": null
+  },
+  "https://www.solitudemountain.com/mountain-and-village/conditions-and-maps": {
+    "hash": "68dd0892c9ece9b2f0706cea2733c8dfc150eb63",
+    "llm": null
+  },
+  "https://www.solitudemountain.com/plan-your-trip/getting-here/parking": {
+    "hash": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+    "llm": null
+  },
+  "https://www.parkcitymountain.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx": {
+    "hash": "d2f8d3c2c9509921af80cade7a54c400f04f2e55",
+    "llm": null
+  },
+  "https://www.parkcitymountain.com/explore-the-resort/during-your-stay/parking.aspx": {
+    "hash": "cba0c45da04bd620c1d16ea14ba2596f09cb9102",
+    "llm": null
+  },
+  "https://www.deervalley.com/explore-the-mountain/lift-and-trail-status": {
+    "hash": "480f9dfd8036e5cf36f9f4e053f3bbfac8400b05",
+    "llm": null
+  },
+  "https://www.deervalley.com/plan-your-trip/getting-here/parking": {
+    "hash": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+    "llm": null
+  },
+  "https://www.snowbasin.com/the-mountain/mountain-report/": {
+    "hash": "7df9ba6015e073278563d327b7816615a00703ae",
+    "llm": null
+  },
+  "https://powdermountain.com/conditions": {
+    "hash": "306eef768337ea21b2875e1b00ed5f2f07baf07d",
+    "llm": null
+  },
+  "https://www.sundanceresort.com/mountain-report/": {
+    "hash": "1a3d4987f2e047d5f61fe3bf4254fda23fd8a5fc",
+    "llm": null
+  }
+}
